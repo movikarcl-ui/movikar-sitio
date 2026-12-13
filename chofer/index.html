@@ -25,6 +25,7 @@
     --teal:#009688; --teal-dim:#E3F5F2; --teal-deep:#00695E;
     --coral:#E8542F; --coral-dim:#FFEEE7;
     --ok:#1F8F5C; --ok-dim:#E6F6EC;
+    --blue:#185FA5; --blue-dim:#E6F1FB;
     --radius:16px;
   }
   *{box-sizing:border-box;}
@@ -72,7 +73,6 @@
   .sello-aviso{background:var(--coral-dim);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5;margin-bottom:8px;}
   .btn-sello{width:100%;background:#fff;border:1px solid var(--teal-deep);color:var(--teal-deep);border-radius:12px;padding:12px 14px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;margin-bottom:8px;}
   .qr-caja svg{width:100%;height:auto;display:block;}
-  .pin-input{width:100%;text-align:center;font-size:30px;letter-spacing:.5em;padding:14px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:10px 0 14px;font-family:'JetBrains Mono',monospace;}
   input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal);}
   .btn{width:100%;background:var(--ink);color:#fff;border:none;border-radius:10px;padding:13px;font-weight:600;font-size:14px;cursor:pointer;font-family:'Space Grotesk',sans-serif;transition:.15s;}
   .btn:hover{background:var(--teal-deep);transform:translateY(-1px);}
@@ -83,6 +83,7 @@
   .btn.ok:hover{background:#187a4c;}
   .btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line);}
   .btn.ghost:hover{background:var(--surface-2);transform:none;}
+  button:focus-visible,.pt:focus-visible{outline:3px solid var(--teal);outline-offset:2px;}
 
   .msg{font-size:13px;font-weight:600;margin-top:12px;padding:11px 13px;border-radius:8px;display:none;align-items:center;gap:8px;line-height:1.4;}
   .msg.ok{color:var(--ok);background:var(--ok-dim);border:1px solid var(--ok);display:flex;}
@@ -94,6 +95,12 @@
   .saludo{padding:6px 2px 18px;}
   .saludo .hola{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:var(--ink);}
   .saludo .sub-hola{font-size:13px;color:var(--ink-dim);margin-top:2px;}
+
+  .net-banner{display:none;border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.45;margin-bottom:14px;}
+  .net-banner.off{display:block;background:var(--coral-dim);border:1px solid var(--coral);color:var(--ink);}
+  .net-banner.on{display:block;background:var(--blue-dim);border:1px solid var(--blue);color:var(--ink);}
+  .aviso-box{display:none;background:var(--teal-dim);border:1px solid var(--teal);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.45;margin-bottom:14px;}
+  .aviso-box button{float:right;background:none;border:none;color:var(--ink-dim);font-size:15px;cursor:pointer;}
 
   .chofer-chip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;}
   .chofer-id{display:flex;align-items:center;gap:10px;}
@@ -112,6 +119,7 @@
   input:checked + .slider:before{transform:translateX(22px);}
 
   .estado-badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.03em;text-transform:uppercase;background:var(--teal-dim);color:var(--teal-deep);padding:5px 11px;border-radius:20px;margin-bottom:12px;}
+  .badge-tel{display:inline-block;font-size:11.5px;background:var(--blue-dim);color:var(--blue);padding:3px 9px;border-radius:20px;margin:0 0 10px 6px;}
 
   .stepper-wrap{margin-bottom:18px;}
   .stepper-texto{font-size:11px;color:var(--ink-dim);font-weight:600;text-transform:uppercase;letter-spacing:.03em;margin-bottom:8px;}
@@ -132,9 +140,48 @@
   .pantalla-completado h2{margin-bottom:4px;}
   .traslado-row{font-size:13.5px;color:var(--ink);margin-bottom:6px;}
   .traslado-row b{font-weight:600;}
-  .traslado-dim{font-size:12px;color:var(--ink-dim);}
   .empty-state{font-size:13px;color:var(--ink-dim);text-align:center;padding:22px 0;}
   .empty-state .emoji{font-size:26px;display:block;margin-bottom:8px;}
+
+  /* ---- Siguiente traslado ---- */
+  .sig-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--teal-deep);background:var(--teal-dim);border-radius:20px;padding:3px 10px;margin-bottom:8px;}
+  .sig-nota{font-size:12px;color:var(--ink-dim);margin-top:8px;line-height:1.45;}
+
+  /* ---- Control fotográfico ---- */
+  .foto-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;margin-bottom:6px;}
+  .foto-head span{font-size:13px;color:var(--ink-dim);}
+  .barra{height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden;margin:0 0 10px;}
+  .barra i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s;}
+  .foto-hint{background:var(--teal-dim);color:var(--teal-deep);border-radius:12px;padding:9px 12px;font-size:13px;font-weight:600;margin-bottom:4px;}
+  #diagramaAuto{width:100%;max-width:340px;display:block;margin:0 auto 6px;touch-action:manipulation;}
+  #diagramaAuto .leader{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3;}
+  .pt{cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .pt .hit{fill:transparent;}
+  .pt .c{fill:var(--surface-2);stroke:#B7C7C3;stroke-width:1.5;}
+  .pt .n{font:600 13px 'Space Grotesk',sans-serif;fill:var(--ink-dim);}
+  .pt .lb{font:500 11px 'Inter',sans-serif;fill:var(--ink-dim);}
+  .pt .ring{display:none;fill:none;stroke:var(--teal);stroke-width:2;}
+  .pt.ok .c{fill:var(--ok-dim);stroke:var(--ok);} .pt.ok .n{fill:var(--ok);}
+  .pt.up .c{fill:var(--blue-dim);stroke:var(--blue);} .pt.up .n{fill:#0C447C;}
+  .pt.err .c{fill:var(--coral-dim);stroke:var(--coral);} .pt.err .n{fill:var(--coral);}
+  .pt.next .c{fill:var(--teal-dim);stroke:var(--teal-deep);stroke-width:2;} .pt.next .n{fill:var(--teal-deep);} .pt.next .lb{fill:var(--ink);font-weight:700;}
+  .pt.next .ring{display:block;opacity:.8;}
+  @media (prefers-reduced-motion:no-preference){ .pt.next .ring{animation:pulsoRing 1.4s ease-in-out infinite;} }
+  @keyframes pulsoRing{0%,100%{opacity:.15}50%{opacity:.95}}
+  .ex-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 14px;}
+  .ex{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;font-size:13px;min-height:44px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);cursor:pointer;font-family:inherit;width:100%;text-align:left;}
+  .ex.ok{background:var(--ok-dim);border-color:var(--ok);color:var(--ok);}
+  .ex.up{background:var(--blue-dim);border-color:var(--blue);color:#0C447C;}
+  .ex.err{background:var(--coral-dim);border-color:var(--coral);color:var(--coral);}
+  .ex.next{background:var(--teal-dim);border-color:var(--teal-deep);color:var(--teal-deep);font-weight:700;}
+  .foto-leyenda{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;font-size:11.5px;color:var(--ink-dim);}
+  .foto-leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;}
+  .adic-box{border-top:1px solid var(--line);padding-top:14px;margin-bottom:14px;}
+  .adic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0;}
+  .adic-item{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--teal-dim);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ok);font-weight:600;}
+  .adic-item img{width:100%;height:100%;object-fit:cover;display:block;}
+  .adic-item button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:none;background:rgba(0,0,0,.6);color:#fff;font-size:13px;cursor:pointer;line-height:1;}
+  .foto-pend{font-size:12px;color:var(--ink-dim);margin:0 0 10px;min-height:16px;}
 
   /* ---- Overlay de oferta ---- */
   .oferta-overlay{
@@ -150,6 +197,17 @@
   }
   @media (min-width:820px){ .oferta-card{border-radius:20px;max-width:420px;} }
   @keyframes subir{ from{transform:translateY(30px);opacity:0;} to{transform:translateY(0);opacity:1;} }
+  /* Modo flotante: tarjeta arriba, no tapa ni bloquea las fotos */
+  .oferta-overlay.flotante{align-items:flex-start;background:transparent;backdrop-filter:none;pointer-events:none;}
+  .oferta-overlay.flotante .oferta-card{pointer-events:auto;border-radius:0 0 18px 18px;padding:14px 16px 16px;max-height:80vh;overflow-y:auto;animation:bajar .25s ease-out;box-shadow:0 8px 30px rgba(0,0,0,.3);}
+  @keyframes bajar{ from{transform:translateY(-30px);opacity:0;} to{transform:translateY(0);opacity:1;} }
+  .oferta-overlay.flotante .oferta-alarma{display:none;}
+  .oferta-overlay.flotante .oferta-sub{display:none;}
+  .oferta-overlay.flotante .oferta-titulo{font-size:16px;}
+  .oferta-overlay.flotante .countdown-wrap{margin-bottom:8px;}
+  .oferta-overlay.flotante .countdown-num{font-size:20px;}
+  .oferta-overlay.flotante .countdown-bar{margin-bottom:10px;}
+  .oferta-overlay.flotante .oferta-detalle{margin-bottom:10px;padding:10px 12px;}
 
   .oferta-alarma{
     width:64px;height:64px;border-radius:50%;background:var(--coral-dim);
@@ -161,6 +219,7 @@
     70%{box-shadow:0 0 0 16px rgba(232,84,47,0);}
     100%{box-shadow:0 0 0 0 rgba(232,84,47,0);}
   }
+  @media (prefers-reduced-motion:reduce){ .oferta-alarma{animation:none;} }
   .oferta-titulo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;text-align:center;margin:0 0 4px;}
   .oferta-sub{font-size:13px;color:var(--ink-dim);text-align:center;margin:0 0 18px;}
 
@@ -174,6 +233,7 @@
   .oferta-detalle .patente{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;}
   .oferta-detalle .dir{font-size:13.5px;color:var(--ink);margin-top:6px;line-height:1.4;}
   .oferta-detalle .cliente{font-size:12px;color:var(--ink-dim);margin-top:6px;}
+  .oferta-detalle .dist{font-size:12.5px;color:var(--teal-deep);font-weight:600;margin-top:6px;}
 
   .oferta-botones{display:flex;gap:10px;}
   .oferta-botones .btn{padding:15px;font-size:15px;}
@@ -236,6 +296,9 @@
       <div class="sub-hola">Esto es lo que está pasando con tus traslados hoy.</div>
     </div>
 
+    <div class="net-banner" id="netBanner" role="status"></div>
+    <div class="aviso-box" id="avisoBox" role="status"><button id="avisoCerrar" aria-label="Cerrar aviso">✕</button><span id="avisoTexto"></span></div>
+
     <div id="audioBanner" style="display:none; align-items:center; justify-content:space-between; gap:10px; background:var(--coral-dim); border:1px solid var(--coral); border-radius:12px; padding:12px 14px; margin-bottom:16px;">
       <span style="font-size:13px; color:var(--ink);">🔔 Activa el sonido para no perderte ninguna oferta</span>
       <button class="btn coral" id="btnActivarSonido" style="width:auto; flex-shrink:0; padding:8px 14px; font-size:13px; white-space:nowrap;">Activar</button>
@@ -268,12 +331,18 @@
     <div class="card">
       <h2>Traslado activo</h2>
       <div id="trasladoActivo">
-        <div class="empty-state"><span class="emoji">🚗</span>No tienes ningún traslado asignado por ahora.</div>
+        <div class="empty-state"><span class="emoji">🚗</span>Cargando tus traslados…</div>
       </div>
     </div>
 
+    <div class="card" id="siguienteCard" style="display:none;"></div>
+
   </div>
 </div>
+
+<!-- Cámara (fuera de las pantallas que se redibujan, para que nunca se pierda) -->
+<input type="file" accept="image/*" capture="environment" id="inputFotoSlot" style="display:none;">
+<input type="file" accept="image/*" capture="environment" multiple id="inputFotoAdicional" style="display:none;">
 
 <!-- OVERLAY DE OFERTA -->
 <div class="oferta-overlay" id="ofertaOverlay">
@@ -299,20 +368,169 @@
 <script>
 const SUPABASE_URL = 'https://gcivybtcccaslyzkzgri.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_IVjRfzdWhEO3yb5LkUz7pw_5IA-CxLW';
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const ORDEN_ESTADOS = ["agendado","asignado","en_camino","llegado","control_fotografico","completado"];
 const ESTADO_LABEL = {
   agendado:"Agendado", asignado:"Asignado", en_camino:"En camino",
   llegado:"Llegado", control_fotografico:"Control fotográfico", completado:"Completado"
 };
-
-// Pasos que ve el chofer (desde que le asignan el traslado en adelante — "agendado" no aplica a él).
 const PASOS_CHOFER = ["asignado","en_camino","llegado","control_fotografico","completado"];
 const PASO_LABEL_CORTO = {
   asignado:"Asignado", en_camino:"En camino", llegado:"Llegado",
   control_fotografico:"Fotos", completado:"Listo"
 };
+const BOTON_AVANCE = {
+  asignado: 'Voy en camino',
+  en_camino: 'Llegué a la dirección',
+  llegado: 'Comenzar control fotográfico',
+};
+
+// ---- Puntos de foto (numerados en el orden en que se camina alrededor del auto) ----
+const PUNTOS = [
+  { tipo:'frontal',         n:1,  x:190, y:34,  lb:'Frontal',    lx:216, ly:34,  an:'start',  lead:[190,53,190,64] },
+  { tipo:'angulo_del_izq',  n:2,  x:86,  y:84,  lb:'Del. izq.',  lx:86,  ly:118, an:'middle', lead:[103,92,140,104] },
+  { tipo:'lateral_izq_1',   n:3,  x:70,  y:175, lb:'Lat. izq. 1',lx:70,  ly:209, an:'middle', lead:[89,175,130,175] },
+  { tipo:'lateral_izq_2',   n:4,  x:70,  y:340, lb:'Lat. izq. 2',lx:70,  ly:374, an:'middle', lead:[89,340,130,340] },
+  { tipo:'angulo_tras_izq', n:5,  x:86,  y:430, lb:'Tras. izq.', lx:86,  ly:464, an:'middle', lead:[103,422,140,416] },
+  { tipo:'trasera',         n:6,  x:190, y:484, lb:'Trasera',    lx:216, ly:484, an:'start',  lead:[190,465,190,448] },
+  { tipo:'angulo_tras_der', n:7,  x:294, y:430, lb:'Tras. der.', lx:294, ly:464, an:'middle', lead:[277,422,240,416] },
+  { tipo:'lateral_der_2',   n:8,  x:310, y:340, lb:'Lat. der. 2',lx:310, ly:374, an:'middle', lead:[291,340,250,340] },
+  { tipo:'lateral_der_1',   n:9,  x:310, y:175, lb:'Lat. der. 1',lx:310, ly:209, an:'middle', lead:[291,175,250,175] },
+  { tipo:'angulo_del_der',  n:10, x:294, y:84,  lb:'Del. der.',  lx:294, ly:118, an:'middle', lead:[277,92,240,104] },
+];
+const EXTRAS = [
+  { tipo:'parabrisas', n:11, lb:'Parabrisas' },
+  { tipo:'tablero', n:12, lb:'Tablero' },
+  { tipo:'radio', n:13, lb:'Radio' },
+  { tipo:'neumatico_repuesto', n:14, lb:'Repuesto' },
+];
+const TODOS = [...PUNTOS, ...EXTRAS];
+const TODOS_LOS_TIPOS_FOTO = TODOS.map(p => p.tipo);
+const NOMBRE_LARGO = {
+  frontal:'la foto frontal', angulo_del_izq:'el ángulo delantero izquierdo', lateral_izq_1:'el lateral izquierdo (delantero)',
+  lateral_izq_2:'el lateral izquierdo (trasero)', angulo_tras_izq:'el ángulo trasero izquierdo', trasera:'la foto trasera',
+  angulo_tras_der:'el ángulo trasero derecho', lateral_der_2:'el lateral derecho (trasero)', lateral_der_1:'el lateral derecho (delantero)',
+  angulo_del_der:'el ángulo delantero derecho', parabrisas:'el parabrisas', tablero:'el tablero', radio:'la radio', neumatico_repuesto:'el neumático de repuesto'
+};
+const MAX_ADICIONALES = 10;
+
+let choferId = localStorage.getItem('movikar_chofer_id');
+let choferToken = localStorage.getItem('movikar_chofer_token');
+let cacheEstado = null;
+let ultimaPos = null;
+let ultimoEnvio = 0;
+let latidoInterval = null;
+let telefonoActual = '';
+let watchId = null;
+let refreshInterval = null;
+
+// --- estado de la oferta activa ---
+let ofertaActualId = null;
+let ofertaExpiraAt = null;
+let ofertaTotalMs = 90000;
+let countdownInterval = null;
+let beepInterval = null;
+let audioCtx = null;
+
+// --- datos del chofer ahora (última lectura buena; nunca se borra por una consulta fallida) ---
+const S = { traslados: [], oferta: null, cargado: false, sinConexion: false, puedeTomar: true };
+let ultimoCompletado = null;     // { id, patente, etapa }
+let ultimoSig = '';              // firma de lo último dibujado (evita redibujar sin cambios)
+let selloCache = null;
+
+// ======================================================================
+//  Almacén local (IndexedDB): fotos y pasos que esperan señal
+// ======================================================================
+const FOTOS = new Map();   // key -> { key, traslado_id, etapa, tipo, blob, estado:'pendiente'|'subida', fallos, ts }
+let COLA = [];             // [{ id, traslado_id, etapa, hasta, ocurrido_at }]
+const SRV = {};            // `${traslado}|${etapa}` -> { tipos:Set, adicionales:n }  (lo que ya está en el servidor)
+let idbOk = true;
+
+const IDB = (() => {
+  let p = null;
+  function abrir(){
+    if(p) return p;
+    p = new Promise((res, rej) => {
+      if(!window.indexedDB){ rej(new Error('sin indexedDB')); return; }
+      const r = indexedDB.open('movikar_chofer', 1);
+      r.onupgradeneeded = () => {
+        const d = r.result;
+        if(!d.objectStoreNames.contains('fotos')) d.createObjectStore('fotos', { keyPath:'key' });
+        if(!d.objectStoreNames.contains('cola')) d.createObjectStore('cola', { keyPath:'id' });
+      };
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+    return p;
+  }
+  async function tx(store, modo, fn){
+    const d = await abrir();
+    return new Promise((res, rej) => {
+      const t = d.transaction(store, modo);
+      const req = fn(t.objectStore(store));
+      t.oncomplete = () => res(req ? req.result : undefined);
+      t.onerror = () => rej(t.error);
+      t.onabort = () => rej(t.error);
+    });
+  }
+  return {
+    put: (s, v) => tx(s, 'readwrite', o => o.put(v)),
+    del: (s, k) => tx(s, 'readwrite', o => o.delete(k)),
+    all: (s) => tx(s, 'readonly', o => o.getAll()),
+    clear: (s) => tx(s, 'readwrite', o => o.clear()),
+  };
+})();
+
+async function idb(fn){ if(!idbOk) return; try{ await fn(); }catch(e){ idbOk = false; console.warn('Almacenamiento local no disponible', e); } }
+
+async function cargarLocal(){
+  FOTOS.clear(); COLA = [];
+  try{
+    const fs = await IDB.all('fotos'); fs.forEach(r => FOTOS.set(r.key, r));
+    COLA = (await IDB.all('cola')).sort((a,b) => a.id - b.id);
+  }catch(e){ idbOk = false; }
+}
+function guardarFoto(r){ FOTOS.set(r.key, r); return idb(() => IDB.put('fotos', r)); }
+function quitarFoto(key){ FOTOS.delete(key); return idb(() => IDB.del('fotos', key)); }
+function encolar(a){
+  a.id = (COLA.length ? COLA[COLA.length-1].id : 0) + 1;
+  COLA.push(a);
+  return idb(() => IDB.put('cola', a));
+}
+function quitarCola(a){ COLA = COLA.filter(x => x.id !== a.id); return idb(() => IDB.del('cola', a.id)); }
+async function vaciarLocal(){ FOTOS.clear(); COLA = []; await idb(async () => { await IDB.clear('fotos'); await IDB.clear('cola'); }); }
+
+const claveEtapa = (tid, etapa) => `${tid}|${etapa}`;
+const keyFoto = (tid, etapa, tipo) => `${tid}|${etapa}|${tipo}`;
+function fotosAdic(tid, etapa){ return [...FOTOS.values()].filter(r => r.traslado_id === tid && r.etapa === etapa && r.tipo === 'adicional').sort((a,b)=>a.ts-b.ts); }
+function contarPendientes(){
+  let n = COLA.length;
+  FOTOS.forEach(r => { if(r.estado !== 'subida') n++; });
+  return n;
+}
+
+// ======================================================================
+//  Utilidades
+// ======================================================================
+function showMsg(id, text, tipo){ const el = $(id); el.className = 'msg ' + tipo; el.textContent = text; }
+function hideMsg(id){ $(id).className = 'msg'; }
+function conTimeout(p, ms){ return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]); }
+const esRedMsg = (e) => /fetch|network|timeout|load failed|failed to|abort/i.test(String((e && (e.message || e.name)) || e));
+function fmtHora(iso){ if(!iso) return ''; try{ return new Date(iso).toLocaleString('es-CL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}); }catch(e){ return ''; } }
+function direccionDe(t){ return `${t.calle} ${t.numero}${t.depto_casa ? ', '+t.depto_casa : ''}, ${t.comuna}`; }
+
+let avisoTimer = null;
+function mostrarAviso(txt){
+  $('avisoTexto').textContent = txt;
+  $('avisoBox').style.display = 'block';
+  clearTimeout(avisoTimer);
+  avisoTimer = setTimeout(() => { $('avisoBox').style.display = 'none'; }, 12000);
+}
+$('avisoCerrar').addEventListener('click', () => { $('avisoBox').style.display = 'none'; });
 
 // Reduce las fotos del celular (5-10 MB) a ~1600px JPEG para que suban rápido con datos móviles.
 async function comprimirFoto(file){
@@ -323,6 +541,7 @@ async function comprimirFoto(file){
     const c = document.createElement('canvas');
     c.width = Math.round(bmp.width * escala); c.height = Math.round(bmp.height * escala);
     c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    if(bmp.close) bmp.close();
     const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.82));
     return blob && blob.size < file.size ? blob : file;
   }catch(_){ return file; }
@@ -352,68 +571,22 @@ function renderStepper(estadoActual){
     </div>`;
 }
 
-let choferId = localStorage.getItem('movikar_chofer_id');
-let choferToken = localStorage.getItem('movikar_chofer_token');
-let cacheEstado = null;
-let ultimaPos = null;
-let ultimoEnvio = 0;
-let latidoInterval = null;
-let telefonoActual = '';
-let watchId = null;
-let refreshInterval = null;
-
-// --- estado de la oferta activa ---
-let ofertaActualId = null;
-let ofertaExpiraAt = null;
-let ofertaTotalMs = 90000;
-let countdownInterval = null;
-let beepInterval = null;
-let audioCtx = null;
-let fotosEnCurso = {};
-let fotosAdicionalesEnCurso = [];
-let fotosClaveActual = null;
-
-const FOTOS_EXTERIOR = [
-  { tipo: 'frontal', label: 'Frontal', x: 150, y: 22 },
-  { tipo: 'angulo_del_izq', label: 'Ángulo delantero izquierdo', x: 62, y: 52 },
-  { tipo: 'angulo_del_der', label: 'Ángulo delantero derecho', x: 238, y: 52 },
-  { tipo: 'lateral_izq_1', label: 'Lateral izquierdo (delantero)', x: 14, y: 160 },
-  { tipo: 'lateral_der_1', label: 'Lateral derecho (delantero)', x: 286, y: 160 },
-  { tipo: 'lateral_izq_2', label: 'Lateral izquierdo (trasero)', x: 14, y: 340 },
-  { tipo: 'lateral_der_2', label: 'Lateral derecho (trasero)', x: 286, y: 340 },
-  { tipo: 'angulo_tras_izq', label: 'Ángulo trasero izquierdo', x: 62, y: 448 },
-  { tipo: 'angulo_tras_der', label: 'Ángulo trasero derecho', x: 238, y: 448 },
-  { tipo: 'trasera', label: 'Trasera', x: 150, y: 478 },
-];
-
-const FOTOS_PUNTUALES = [
-  { tipo: 'parabrisas', label: 'Parabrisas' },
-  { tipo: 'tablero', label: 'Tablero' },
-  { tipo: 'radio', label: 'Radio' },
-  { tipo: 'neumatico_repuesto', label: 'Neumático de repuesto' },
-];
-
-const TODOS_LOS_TIPOS_FOTO = [...FOTOS_EXTERIOR.map(f => f.tipo), ...FOTOS_PUNTUALES.map(f => f.tipo)];
-
-function showMsg(id, text, tipo){
-  const el = document.getElementById(id);
-  el.className = 'msg ' + tipo;
-  el.textContent = text;
-}
-function hideMsg(id){
-  document.getElementById(id).className = 'msg';
-}
-
+// ======================================================================
+//  Llamadas al servidor
+// ======================================================================
 async function invocar(fn, body){
   const esChofer = fn === 'chofer-actualizar';
   const payload = (esChofer && choferToken) ? { ...body, token: choferToken } : body;
-  const { data, error } = await sb.functions.invoke(fn, { body: payload });
+  const { data, error } = await conTimeout(sb.functions.invoke(fn, { body: payload }), 25000);
   if(error){
+    let cuerpo = null;
+    try{ if(error.context && typeof error.context.json === 'function') cuerpo = await error.context.json(); }catch(_){}
     if(esChofer && error.context && error.context.status === 401) sesionVencida();
-    throw error;
+    if(cuerpo && typeof cuerpo === 'object') return cuerpo;   // el servidor respondió (ok:false u otro): no es un problema de señal
+    throw error;                                              // sin respuesta: sin señal
   }
   if(esChofer && data && data.sesion_expirada) sesionVencida();
-  if(esChofer && !['mi_estado','set_disponible','mi_verificacion'].includes(body.modo)) cacheEstado = null;
+  if(esChofer && !['mi_estado','set_disponible','mi_verificacion','mis_fotos'].includes(body.modo)) cacheEstado = null;
   return data;
 }
 
@@ -421,7 +594,7 @@ async function invocar(fn, body){
 function obtenerEstado(){
   const ahora = Date.now();
   if(cacheEstado && ahora - cacheEstado.t < 2500) return cacheEstado.p;
-  const p = invocar('chofer-actualizar', { modo:'mi_estado', chofer_id: choferId }).catch(e=>{ cacheEstado = null; throw e; });
+  const p = invocar('chofer-actualizar', { modo:'mi_estado', chofer_id: choferId }).catch(e => { cacheEstado = null; throw e; });
   cacheEstado = { t: ahora, p };
   return p;
 }
@@ -429,26 +602,21 @@ function obtenerEstado(){
 function sesionVencida(){
   if(!choferId) return;
   cerrarSesion();
-  showMsg('loginMsg', '⚠ Tu sesión venció. Ingresa de nuevo.', 'err');
+  showMsg('loginMsg', '⚠ Tu sesión venció. Ingresa de nuevo. Tus fotos y pasos pendientes siguen guardados en el teléfono.', 'err');
 }
 
 // ---------- Desbloqueo de audio ----------
 function desbloquearAudio(){
   if(!audioCtx){
-    try{
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }catch(e){ /* navegador sin soporte, seguimos solo con alarma visual */ }
+    try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ /* solo alarma visual */ }
   }
-  if(audioCtx && audioCtx.state === 'suspended'){
-    audioCtx.resume().catch(()=>{});
-  }
-  const banner = document.getElementById('audioBanner');
+  if(audioCtx && audioCtx.state === 'suspended'){ audioCtx.resume().catch(()=>{}); }
+  const banner = $('audioBanner');
   if(banner) banner.style.display = 'none';
 }
 document.addEventListener('click', desbloquearAudio, { once:true });
 document.addEventListener('touchstart', desbloquearAudio, { once:true });
-
-document.getElementById('btnActivarSonido').addEventListener('click', desbloquearAudio);
+$('btnActivarSonido').addEventListener('click', desbloquearAudio);
 
 function reproducirBeep(){
   if(!audioCtx) return;
@@ -467,24 +635,18 @@ function reproducirBeep(){
 }
 
 // ---------- LOGIN ----------
-document.getElementById('btnSolicitar').addEventListener('click', async ()=>{
-  const telefono = document.getElementById('telefono').value.trim();
+$('btnSolicitar').addEventListener('click', async ()=>{
+  const telefono = $('telefono').value.trim();
   hideMsg('loginMsg');
-  if(!telefono){
-    showMsg('loginMsg', '⚠ Ingresa tu teléfono.', 'err');
-    return;
-  }
+  if(!telefono){ showMsg('loginMsg', '⚠ Ingresa tu teléfono.', 'err'); return; }
   telefonoActual = telefono;
-  const btn = document.getElementById('btnSolicitar');
+  const btn = $('btnSolicitar');
   btn.disabled = true; btn.textContent = 'Enviando...';
   try{
     const data = await invocar('chofer-login', { modo: 'solicitar', telefono });
     btn.disabled = false; btn.textContent = 'Enviarme un código';
-    if(!data.ok){
-      showMsg('loginMsg', '⚠ ' + (data.motivo || 'No se pudo enviar el código.'), 'err');
-      return;
-    }
-    document.getElementById('pasoCodigo').style.display = 'block';
+    if(!data.ok){ showMsg('loginMsg', '⚠ ' + (data.motivo || 'No se pudo enviar el código.'), 'err'); return; }
+    $('pasoCodigo').style.display = 'block';
     if(data.mock_codigo){
       showMsg('loginMsg', 'Código de prueba (mock): ' + data.mock_codigo, 'mock');
     } else {
@@ -492,26 +654,22 @@ document.getElementById('btnSolicitar').addEventListener('click', async ()=>{
     }
   }catch(e){
     btn.disabled = false; btn.textContent = 'Enviarme un código';
-    showMsg('loginMsg', '⚠ Error de conexión: ' + e.message, 'err');
+    showMsg('loginMsg', '⚠ Sin conexión. Necesitas internet para ingresar.', 'err');
   }
 });
 
-document.getElementById('btnVerificar').addEventListener('click', async ()=>{
-  const codigo = document.getElementById('codigo').value.trim();
+$('btnVerificar').addEventListener('click', async ()=>{
+  const codigo = $('codigo').value.trim();
   hideMsg('loginMsg');
-  if(!codigo){
-    showMsg('loginMsg', '⚠ Ingresa el código.', 'err');
-    return;
-  }
-  const btn = document.getElementById('btnVerificar');
+  if(!codigo){ showMsg('loginMsg', '⚠ Ingresa el código.', 'err'); return; }
+  const btn = $('btnVerificar');
   btn.disabled = true; btn.textContent = 'Verificando...';
   try{
     const data = await invocar('chofer-login', { modo: 'verificar', telefono: telefonoActual, codigo });
     btn.disabled = false; btn.textContent = 'Confirmar';
-    if(!data.ok){
-      showMsg('loginMsg', '⚠ ' + (data.motivo || 'Código inválido.'), 'err');
-      return;
-    }
+    if(!data.ok){ showMsg('loginMsg', '⚠ ' + (data.motivo || 'Código inválido.'), 'err'); return; }
+    const otroChofer = choferId && choferId !== data.chofer_id;
+    if(otroChofer) await vaciarLocal();
     choferId = data.chofer_id;
     choferToken = data.token || null;
     localStorage.setItem('movikar_chofer_id', choferId);
@@ -521,7 +679,7 @@ document.getElementById('btnVerificar').addEventListener('click', async ()=>{
     iniciarApp();
   }catch(e){
     btn.disabled = false; btn.textContent = 'Confirmar';
-    showMsg('loginMsg', '⚠ Error de conexión: ' + e.message, 'err');
+    showMsg('loginMsg', '⚠ Sin conexión. Necesitas internet para ingresar.', 'err');
   }
 });
 
@@ -535,121 +693,143 @@ function cerrarSesion(){
   localStorage.removeItem('movikar_chofer_id');
   localStorage.removeItem('movikar_chofer_telefono');
   localStorage.removeItem('movikar_chofer_correo');
+  localStorage.removeItem('movikar_cache_estado');
   choferId = null;
+  S.traslados = []; S.oferta = null; S.cargado = false; ultimoSig = ''; ultimoCompletado = null;
   clearInterval(refreshInterval);
-  document.getElementById('loginCard').style.display = 'block';
-  document.getElementById('appShell').style.display = 'none';
-  document.getElementById('estadoCard').style.display = 'none';
-  document.getElementById('pasoCodigo').style.display = 'none';
-  document.getElementById('telefono').value = '';
-  document.getElementById('codigo').value = '';
+  ocultarOferta();
+  $('loginCard').style.display = 'block';
+  $('appShell').style.display = 'none';
+  $('estadoCard').style.display = 'none';
+  $('pasoCodigo').style.display = 'none';
+  $('telefono').value = '';
+  $('codigo').value = '';
   hideMsg('loginMsg');
 }
-document.getElementById('btnLogout').addEventListener('click', cerrarSesion);
-document.getElementById('btnSalirEstado').addEventListener('click', cerrarSesion);
+async function salirManual(){
+  const n = contarPendientes();
+  if(n && !confirm(`Tienes ${n} foto(s) o paso(s) sin enviar. Si cierras sesión ahora se pierden. ¿Cerrar sesión igual?`)) return;
+  if(n) await vaciarLocal();
+  cerrarSesion();
+}
+$('btnLogout').addEventListener('click', salirManual);
+$('btnSalirEstado').addEventListener('click', cerrarSesion);
 
-// ---------- APP ----------
+// ======================================================================
+//  APP
+// ======================================================================
 async function iniciarApp(){
-  document.getElementById('loginCard').style.display = 'none';
+  $('loginCard').style.display = 'none';
+  await cargarLocal();
 
-  const { data: chofer } = await sb.from('choferes_publico').select('nombre, estado, disponible').eq('id', choferId).maybeSingle();
+  let chofer = null;
+  try{
+    const r = await conTimeout(sb.from('choferes_publico').select('nombre, estado, disponible').eq('id', choferId).maybeSingle(), 15000);
+    chofer = r.data || null;
+    if(chofer) localStorage.setItem('movikar_chofer_perfil', JSON.stringify(chofer));
+  }catch(e){ /* sin señal: se usa lo último que se vio */ }
+  if(!chofer){
+    try{ chofer = JSON.parse(localStorage.getItem('movikar_chofer_perfil') || 'null'); }catch(_){ chofer = null; }
+  }
 
   if(chofer && chofer.estado !== 'aprobado'){
-    document.getElementById('appShell').style.display = 'none';
-    document.getElementById('estadoCard').style.display = 'block';
-    const icono = document.getElementById('estadoIcono');
-    const titulo = document.getElementById('estadoTitulo');
-    const texto = document.getElementById('estadoTexto');
+    $('appShell').style.display = 'none';
+    $('estadoCard').style.display = 'block';
+    const icono = $('estadoIcono'), titulo = $('estadoTitulo'), texto = $('estadoTexto');
     if(chofer.estado === 'rechazado'){
-      icono.style.background = 'var(--coral-claro, #FFEEE7)';
-      icono.style.color = 'var(--coral, #E8542F)';
-      icono.textContent = '✕';
+      icono.style.background = 'var(--coral-dim)'; icono.style.color = 'var(--coral)'; icono.textContent = '✕';
       titulo.textContent = 'Postulación no aprobada';
       texto.textContent = 'Tu postulación no fue aprobada en esta oportunidad. Si crees que es un error, escríbenos por WhatsApp.';
     } else {
-      icono.style.background = 'var(--turquesa-claro, #E3F5F2)';
-      icono.style.color = 'var(--turquesa-profundo, #00695E)';
-      icono.textContent = '⏳';
+      icono.style.background = 'var(--teal-dim)'; icono.style.color = 'var(--teal-deep)'; icono.textContent = '⏳';
       titulo.textContent = 'Tu postulación está en revisión';
       texto.textContent = 'Recibimos tus datos y documentos. Te vamos a contactar por correo apenas la revisemos — no hace falta que hagas nada más por ahora.';
     }
     return;
   }
 
-  document.getElementById('appShell').style.display = 'block';
+  $('appShell').style.display = 'block';
 
   const telefono = localStorage.getItem('movikar_chofer_telefono') || 'Chofer';
-  document.getElementById('choferNombre').textContent = telefono;
-  document.getElementById('choferSesion').textContent = 'Sesión activa: ' + (localStorage.getItem('movikar_chofer_correo') || telefono);
-  document.getElementById('avatarInicial').textContent = telefono.replace(/[^A-Za-z]/g,'')[0]?.toUpperCase() || 'C';
+  $('choferNombre').textContent = telefono;
+  $('choferSesion').textContent = 'Sesión activa: ' + (localStorage.getItem('movikar_chofer_correo') || telefono);
+  $('avatarInicial').textContent = telefono.replace(/[^A-Za-z]/g,'')[0]?.toUpperCase() || 'C';
 
   if(chofer?.nombre){
     const primerNombre = chofer.nombre.split(' ')[0];
-    document.getElementById('saludoHola').textContent = `¡Hola, ${primerNombre}! 👋`;
-    document.getElementById('choferNombre').textContent = chofer.nombre;
-    document.getElementById('avatarInicial').textContent = primerNombre[0].toUpperCase();
+    $('saludoHola').textContent = `¡Hola, ${primerNombre}! 👋`;
+    $('choferNombre').textContent = chofer.nombre;
+    $('avatarInicial').textContent = primerNombre[0].toUpperCase();
   }
 
-  if(!audioCtx){
-    document.getElementById('audioBanner').style.display = 'flex';
-  }
+  if(!audioCtx) $('audioBanner').style.display = 'flex';
 
   if(chofer?.disponible){
-    document.getElementById('dispToggle').checked = true;
+    $('dispToggle').checked = true;
     activarDisponible();
   } else {
-    document.getElementById('dispToggle').checked = false;
-    document.getElementById('dispEstado').textContent = 'Desactivado';
+    $('dispToggle').checked = false;
+    $('dispEstado').textContent = 'Desactivado';
   }
 
-  cargarTrasladoActivo();
-  revisarOfertas();
-  refreshInterval = setInterval(()=>{
-    cargarTrasladoActivo();
-    revisarOfertas();
-  }, 8000);
+  // Lo último que se vio, para que la pantalla aparezca aunque no haya señal.
+  try{
+    const c = JSON.parse(localStorage.getItem('movikar_cache_estado') || 'null');
+    if(c && c.id === choferId && Array.isArray(c.traslados)){ S.traslados = c.traslados; S.cargado = true; }
+  }catch(_){}
+  pintar();
+
+  await cargarEstado();
+  sincronizar();
+  clearInterval(refreshInterval);
+  refreshInterval = setInterval(tick, 8000);
 }
+
+function tick(){
+  if(document.hidden) return;
+  cargarEstado();
+  sincronizar();
+}
+document.addEventListener('visibilitychange', () => { if(!document.hidden && choferId){ cargarEstado(); sincronizar(); } });
+window.addEventListener('online', () => { if(choferId){ actualizarBanner(); sincronizar(); cargarEstado(); } });
+window.addEventListener('offline', actualizarBanner);
 
 // --- Toggle disponible + geolocalización ---
 function activarDisponible(){
-  document.getElementById('dispEstado').textContent = 'Activo — buscando ubicación...';
-
+  $('dispEstado').textContent = 'Activo — buscando ubicación...';
   if(!navigator.geolocation){
     showMsg('loginMsg', '⚠ Este navegador no soporta geolocalización.', 'err');
-    document.getElementById('dispToggle').checked = false;
-    document.getElementById('dispEstado').textContent = 'Desactivado';
+    $('dispToggle').checked = false;
+    $('dispEstado').textContent = 'Desactivado';
     return;
   }
   watchId = navigator.geolocation.watchPosition((pos)=>{
-    document.getElementById('dispEstado').textContent = 'Activo';
+    $('dispEstado').textContent = 'Activo';
     ultimaPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
     if(Date.now() - ultimoEnvio > 15000) enviarUbicacion();
   }, (err)=>{
-    document.getElementById('dispEstado').textContent = 'Sin permiso de ubicación';
-    document.getElementById('dispToggle').checked = false;
+    $('dispEstado').textContent = 'Sin permiso de ubicación';
+    $('dispToggle').checked = false;
   }, { enableHighAccuracy:true, maximumAge:15000 });
   clearInterval(latidoInterval);
   latidoInterval = setInterval(enviarUbicacion, 60000);
 }
 
-// Envía la última ubicación conocida. El GPS vigente es requisito para recibir ofertas.
 async function enviarUbicacion(){
   if(!ultimaPos || !choferId) return;
   ultimoEnvio = Date.now();
   try{
     await invocar('chofer-actualizar', { modo:'set_disponible', chofer_id: choferId, disponible: true, lat: ultimaPos.lat, lng: ultimaPos.lng });
-  }catch(err){ console.error('No se pudo actualizar ubicación:', err); }
+  }catch(err){ /* sin señal: se reintenta en el próximo latido */ }
 }
 
 async function desactivarDisponible(){
   pararGeolocalizacion();
-  document.getElementById('dispEstado').textContent = 'Desactivado';
-  try{
-    await invocar('chofer-actualizar', { modo:'set_disponible', chofer_id: choferId, disponible: false });
-  }catch(err){ console.error(err); }
+  $('dispEstado').textContent = 'Desactivado';
+  try{ await invocar('chofer-actualizar', { modo:'set_disponible', chofer_id: choferId, disponible: false }); }catch(err){ console.error(err); }
 }
 
-document.getElementById('dispToggle').addEventListener('change', (e)=>{
+$('dispToggle').addEventListener('change', (e)=>{
   if(e.target.checked) activarDisponible();
   else desactivarDisponible();
 });
@@ -658,268 +838,183 @@ function pararGeolocalizacion(){
   clearInterval(latidoInterval);
   latidoInterval = null;
   ultimaPos = null;
-  if(watchId !== null){
-    navigator.geolocation.clearWatch(watchId);
-    watchId = null;
+  if(watchId !== null){ navigator.geolocation.clearWatch(watchId); watchId = null; }
+}
+
+// ======================================================================
+//  Estado de traslados (última lectura buena + lo que está en cola)
+// ======================================================================
+async function cargarEstado(forzar){
+  if(!choferId) return;
+  if(forzar) cacheEstado = null;
+  try{
+    const r = await obtenerEstado();
+    if(r && r.ok){
+      S.traslados = r.traslados || [];
+      S.oferta = r.oferta || null;
+      S.puedeTomar = r.puede_tomar !== false;
+      S.sinConexion = false;
+      S.cargado = true;
+      try{ localStorage.setItem('movikar_cache_estado', JSON.stringify({ id: choferId, t: Date.now(), traslados: S.traslados })); }catch(_){}
+      limpiarCompletados();
+    } else if(r && r.sesion_expirada){
+      return;
+    } else {
+      S.sinConexion = true;
+    }
+  }catch(e){
+    S.sinConexion = true;   // se conserva todo lo que ya se mostraba
+  }
+  pintar();
+  revisarOfertas();
+}
+
+// Si el servidor ya dio por completado/cancelado un tramo, se borra lo que quedaba guardado de ese tramo.
+function limpiarCompletados(){
+  S.traslados.forEach(t => {
+    ['retiro','entrega'].forEach(etapa => {
+      const e = etapa === 'retiro' ? t.estado_retiro : t.estado_entrega;
+      if(e !== 'completado' && e !== 'cancelado') return;
+      if(COLA.some(a => a.traslado_id === t.id && a.etapa === etapa)) return;
+      [...FOTOS.values()].filter(r => r.traslado_id === t.id && r.etapa === etapa).forEach(r => quitarFoto(r.key));
+      delete SRV[claveEtapa(t.id, etapa)];
+    });
+  });
+}
+
+function estadoEf(t, etapa){
+  let e = etapa === 'retiro' ? t.estado_retiro : t.estado_entrega;
+  COLA.forEach(a => { if(a.traslado_id === t.id && a.etapa === etapa) e = a.hasta; });
+  return e;
+}
+function tramosAbiertos(){
+  const out = [];
+  S.traslados.forEach(t => {
+    ['retiro','entrega'].forEach(etapa => {
+      const dueno = etapa === 'retiro' ? t.chofer_retiro_id : t.chofer_entrega_id;
+      if(dueno !== choferId) return;
+      const e = estadoEf(t, etapa);
+      if(e && e !== 'completado' && e !== 'cancelado') out.push({ t, etapa, estado: e });
+    });
+  });
+  const RANK = { control_fotografico:0, llegado:1, en_camino:2, asignado:3 };
+  return out.sort((x, y) => (RANK[x.estado] ?? 9) - (RANK[y.estado] ?? 9) || new Date(x.t.fecha_principal || 0) - new Date(y.t.fecha_principal || 0));
+}
+
+// ======================================================================
+//  Pintado de pantalla (sin parpadeos: solo se redibuja si algo cambió)
+// ======================================================================
+let fotosCtx = null;   // { traslado_id, etapa, patente } mientras se ve la pantalla de fotos
+
+function actualizarBanner(){
+  const b = $('netBanner'); if(!b) return;
+  const pend = contarPendientes();
+  const sinSenal = !navigator.onLine || S.sinConexion;
+  if(sinSenal){
+    b.className = 'net-banner off';
+    b.textContent = 'Sin señal. Tus fotos y pasos se guardan en el teléfono y se envían solos al volver.' + (pend ? ` Pendientes: ${pend}.` : '');
+  } else if(pend){
+    b.className = 'net-banner on';
+    b.textContent = `Enviando ${pend} pendiente${pend > 1 ? 's' : ''}…`;
+  } else {
+    b.className = 'net-banner';
   }
 }
 
-// --- Traslado activo ---
-async function cargarTrasladoActivo(){
-  if(!choferId) return;
-  let data = null, error = null;
-  try{
-    const r = await obtenerEstado();
-    if(r && r.ok) data = r.traslados; else error = true;
-  }catch(e){ error = e; }
+function pintar(){
+  const cont = $('trasladoActivo');
+  if(!cont || !choferId) return;
+  actualizarBanner();
 
-  const cont = document.getElementById('trasladoActivo');
-  if(error || !data || data.length === 0){
-    cont.innerHTML = '<div class="empty-state"><span class="emoji">🚗</span>No tienes ningún traslado asignado por ahora.</div>';
+  const ab = tramosAbiertos();
+  const activo = ab[0] || null;
+  const sig = ab[1] || null;
+
+  if(ultimoCompletado){
+    const firma = 'ok|' + ultimoCompletado.id + '|' + (contarPendientes() ? 1 : 0);
+    if(firma !== ultimoSig){
+      ultimoSig = firma;
+      fotosCtx = null;
+      const u = ultimoCompletado;
+      cont.innerHTML = `
+        <div class="pantalla-completado">
+          <div class="check-circulo">✓</div>
+          <h2>¡Traslado completado!</h2>
+          <p class="sub">${u.etapa === 'retiro' ? 'Retiro' : 'Entrega'} de <b>${esc(u.patente)}</b> ${contarPendientes() ? 'guardado en tu teléfono. Se enviará solo cuando tengas señal.' : 'registrado con éxito.'}</p>
+          <button class="btn" id="btnVerSiguiente">${activo ? 'Ir a mi siguiente traslado' : 'Buscar mi próximo traslado'}</button>
+        </div>`;
+      $('btnVerSiguiente').addEventListener('click', () => { ultimoCompletado = null; ultimoSig = ''; pintar(); cargarEstado(true); });
+    }
+    $('siguienteCard').style.display = 'none';
     return;
   }
-
-  const activo = data.find(t=>{
-    const esRetiro = t.chofer_retiro_id === choferId;
-    const estado = esRetiro ? t.estado_retiro : t.estado_entrega;
-    return estado && estado !== 'completado' && estado !== 'cancelado';
-  });
 
   if(!activo){
-    cont.innerHTML = '<div class="empty-state"><span class="emoji">🚗</span>No tienes ningún traslado asignado por ahora.</div>';
+    fotosCtx = null;
+    const firma = 'vacio|' + (S.cargado ? 1 : 0);
+    if(firma !== ultimoSig){
+      ultimoSig = firma;
+      cont.innerHTML = S.cargado
+        ? '<div class="empty-state"><span class="emoji">🚗</span>No tienes ningún traslado asignado por ahora.</div>'
+        : '<div class="empty-state"><span class="emoji">🚗</span>Cargando tus traslados…</div>';
+    }
+    $('siguienteCard').style.display = 'none';
     return;
   }
 
-  const etapa = activo.chofer_retiro_id === choferId ? 'retiro' : 'entrega';
-  const esUrgente = etapa === 'retiro' ? activo.urgente_retiro : activo.urgente_entrega;
-  const badgeUrg = esUrgente ? `<span class="estado-badge" style="background:var(--coral-dim);color:var(--coral);margin-left:6px;">⚡ URGENTE</span>` : '';
-  const estadoActual = etapa === 'retiro' ? activo.estado_retiro : activo.estado_entrega;
-  const idx = ORDEN_ESTADOS.indexOf(estadoActual);
-  const esUltimo = idx === -1 || idx === ORDEN_ESTADOS.length - 1;
-  const direccion = `${activo.calle} ${activo.numero}${activo.depto_casa ? ', '+activo.depto_casa : ''}, ${activo.comuna}`;
-  const wazeUrl = `https://waze.com/ul?q=${encodeURIComponent(direccion)}&navigate=yes`;
-  const mapsUrl = (dir) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dir)}`;
+  pintarSiguiente(sig, activo);
 
-  const infoTaller = activo.talleres || null;
+  if(activo.estado === 'control_fotografico'){
+    const clave = claveEtapa(activo.t.id, activo.etapa);
+    if(fotosCtx && claveEtapa(fotosCtx.traslado_id, fotosCtx.etapa) === clave && $('diagramaAuto')){
+      actualizarFotosUI();          // mismo traslado: solo se actualizan los puntos, nada se redibuja
+      return;
+    }
+    ultimoSig = 'fotos|' + clave;
+    renderFotos(activo);
+    return;
+  }
+
+  fotosCtx = null;
+  const enCola = COLA.some(a => a.traslado_id === activo.t.id && a.etapa === activo.etapa);
+  const firma = ['act', activo.t.id, activo.etapa, activo.estado, enCola ? 1 : 0].join('|');
+  if(firma === ultimoSig && $('btnAvanzar')){
+    iniciarSello(activo.t.id, activo.etapa, activo.estado);   // solo refresca el recuadro de verificación
+    return;
+  }
+  ultimoSig = firma;
+  renderActivo(activo, enCola);
+}
+
+function pintarSiguiente(sig, activo){
+  const box = $('siguienteCard');
+  if(!sig){ box.style.display = 'none'; box.innerHTML = ''; return; }
+  const t = sig.t;
+  const taller = t.talleres ? t.talleres.nombre_taller : '';
+  box.style.display = 'block';
+  box.innerHTML = `
+    <span class="sig-tag">Siguiente traslado</span>
+    <div class="traslado-row"><b>${esc(t.patente)}</b> ${esc([t.marca, t.modelo].filter(Boolean).join(' '))}</div>
+    <div class="traslado-row">${sig.etapa === 'retiro' ? 'Retiro' : 'Entrega'} · ${esc(direccionDe(t))}</div>
+    ${t.fecha_principal ? `<div class="traslado-row" style="color:var(--ink-dim);font-size:12.5px;">${esc(fmtHora(sig.etapa === 'entrega' && t.fecha_entrega ? t.fecha_entrega : t.fecha_principal))}${taller ? ' · ' + esc(taller) : ''}</div>` : ''}
+    <div class="sig-nota">Se activa cuando termines el traslado actual. Si algo falla con el actual, avisa a MoviKar.</div>`;
+}
+
+function renderActivo(activo, enCola){
+  const cont = $('trasladoActivo');
+  const { t, etapa, estado } = activo;
+  const direccion = direccionDe(t);
+  const mapsUrl = (dir) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dir)}`;
+  const infoTaller = t.talleres || null;
   const direccionTaller = infoTaller
     ? `${infoTaller.calle} ${infoTaller.numero}${infoTaller.depto_casa ? ', '+infoTaller.depto_casa : ''}, ${infoTaller.comuna}`
     : null;
-
-  if(estadoActual === 'control_fotografico'){
-    const claveEtapa = `${activo.id}-${etapa}`;
-
-    if(fotosClaveActual === claveEtapa){
-      // Ya estamos mostrando la captura de fotos para este mismo traslado/etapa.
-      // No tocar el DOM ni el objeto de fotos — si no, el polling de cada 8s
-      // borraría las fotos que el chofer ya agregó.
-      return;
-    }
-
-    fotosClaveActual = claveEtapa;
-    fotosEnCurso = {};
-    fotosAdicionalesEnCurso = [];
-
-    const marcadoresSvg = FOTOS_EXTERIOR.map(f => `
-      <g data-marcador="${f.tipo}" style="cursor:pointer;">
-        <circle cx="${f.x}" cy="${f.y}" r="17" fill="var(--surface-2,#EDF3F1)" stroke="var(--dim,#5E7570)" stroke-width="1.5"></circle>
-        <text x="${f.x}" y="${f.y+5}" text-anchor="middle" font-size="14" fill="var(--dim,#5E7570)" style="pointer-events:none;">📷</text>
-      </g>`).join('');
-
-    cont.innerHTML = `
-      ${renderStepper(estadoActual)}
-      <span class="estado-badge">${etapa === 'retiro' ? 'Retiro' : 'Entrega'} · Control fotográfico</span>${badgeUrg}
-      <div class="traslado-row"><b>${activo.patente}</b> ${[activo.marca, activo.modelo].filter(Boolean).join(' ')}</div>
-      <p style="color:var(--dim,#5E7570); font-size:13px; margin:10px 0 12px;">Toca cada punto del auto para sacar esa foto. Puedes hacerlo en el orden que quieras.</p>
-      <button class="btn-link-problema" id="btnProblemaFotos">¿Problema con este traslado?</button>
-
-      <svg id="diagramaAuto" viewBox="0 0 300 500" style="width:100%; max-width:260px; display:block; margin:0 auto 14px;">
-        <rect x="60" y="40" width="180" height="420" rx="55" fill="var(--bg,#fff)" stroke="var(--line,#DCE6E3)" stroke-width="2"></rect>
-        <rect x="28" y="95" width="26" height="75" rx="8" fill="var(--surface-2,#EDF3F1)" stroke="var(--line,#DCE6E3)"></rect>
-        <rect x="246" y="95" width="26" height="75" rx="8" fill="var(--surface-2,#EDF3F1)" stroke="var(--line,#DCE6E3)"></rect>
-        <rect x="28" y="330" width="26" height="75" rx="8" fill="var(--surface-2,#EDF3F1)" stroke="var(--line,#DCE6E3)"></rect>
-        <rect x="246" y="330" width="26" height="75" rx="8" fill="var(--surface-2,#EDF3F1)" stroke="var(--line,#DCE6E3)"></rect>
-        <line x1="90" y1="90" x2="210" y2="90" stroke="var(--line,#DCE6E3)" stroke-width="2"></line>
-        ${marcadoresSvg}
-      </svg>
-
-      <div id="listaPuntuales" style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;">
-        ${FOTOS_PUNTUALES.map(f => `
-          <button data-marcador="${f.tipo}" class="btn" style="background:var(--surface-2,#EDF3F1); color:var(--ink); text-align:left; display:flex; align-items:center; justify-content:space-between; padding:10px 14px;">
-            <span>📷 ${f.label}</span>
-            <span data-check="${f.tipo}" style="font-size:15px;"></span>
-          </button>`).join('')}
-      </div>
-
-      <div style="border-top:1px solid var(--line,#DCE6E3); padding-top:14px; margin-bottom:14px;">
-        <b style="font-size:14px;">Fotos adicionales <span style="font-weight:400; color:var(--dim,#5E7570);">(opcional, hasta 10 — para algún detalle o imperfecto puntual)</span></b>
-        <div id="fotosAdicionalesGrid" style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:10px 0;"></div>
-        <input type="file" accept="image/*" capture="environment" multiple id="inputFotoAdicional" style="display:none;">
-        <button class="btn" id="btnAgregarAdicional" style="background:var(--teal-dim); color:var(--teal-deep);">📷 Agregar foto adicional</button>
-      </div>
-
-      <input type="file" accept="image/*" capture="environment" id="inputFotoSlot" style="display:none;">
-      <button class="btn ok" id="btnCompletarFotos" style="margin-top:4px;" disabled>Subir fotos y finalizar etapa (0/14)</button>
-    `;
-
-    let slotActivo = null;
-
-    function actualizarMarcador(tipo){
-      const hecha = !!fotosEnCurso[tipo];
-      const marcadorSvg = cont.querySelector(`[data-marcador="${tipo}"] circle`);
-      const textoSvg = cont.querySelector(`[data-marcador="${tipo}"] text`);
-      if(marcadorSvg){
-        marcadorSvg.setAttribute('fill', hecha ? 'var(--ok-dim,#E6F6EC)' : 'var(--surface-2,#EDF3F1)');
-        marcadorSvg.setAttribute('stroke', hecha ? 'var(--ok,#1F8F5C)' : 'var(--dim,#5E7570)');
-      }
-      if(textoSvg) textoSvg.textContent = hecha ? '✓' : '📷';
-      const check = cont.querySelector(`[data-check="${tipo}"]`);
-      if(check) check.textContent = hecha ? '✓' : '';
-    }
-
-    function actualizarBotonCompletar(){
-      const btnCompletar = document.getElementById('btnCompletarFotos');
-      if(!btnCompletar) return;
-      const hechas = TODOS_LOS_TIPOS_FOTO.filter(t => fotosEnCurso[t]).length;
-      btnCompletar.textContent = `Subir fotos y finalizar etapa (${hechas}/${TODOS_LOS_TIPOS_FOTO.length})`;
-      btnCompletar.disabled = hechas < TODOS_LOS_TIPOS_FOTO.length;
-    }
-
-    function renderFotosAdicionales(){
-      const grid = document.getElementById('fotosAdicionalesGrid');
-      if(!grid) return;
-      grid.innerHTML = fotosAdicionalesEnCurso.map((f, i) => `
-        <div style="position:relative; aspect-ratio:1; border-radius:8px; overflow:hidden; background:var(--teal-dim);">
-          <img src="${f.previewUrl}" style="width:100%; height:100%; object-fit:cover; display:block;">
-          <button data-quitar-adicional="${i}" style="position:absolute; top:4px; right:4px; width:22px; height:22px; border-radius:50%; border:none; background:rgba(0,0,0,0.6); color:#fff; font-size:13px; cursor:pointer; line-height:1;">✕</button>
-        </div>`).join('');
-      grid.querySelectorAll('[data-quitar-adicional]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          URL.revokeObjectURL(fotosAdicionalesEnCurso[Number(btn.dataset.quitarAdicional)].previewUrl);
-          fotosAdicionalesEnCurso.splice(Number(btn.dataset.quitarAdicional), 1);
-          renderFotosAdicionales();
-          actualizarBotonAdicional();
-        });
-      });
-    }
-
-    function actualizarBotonAdicional(){
-      const btnAdicional = document.getElementById('btnAgregarAdicional');
-      if(!btnAdicional) return;
-      const alTope = fotosAdicionalesEnCurso.length >= 10;
-      btnAdicional.disabled = alTope;
-      btnAdicional.textContent = alTope ? 'Máximo 10 fotos adicionales' : `📷 Agregar foto adicional (${fotosAdicionalesEnCurso.length}/10)`;
-    }
-
-    document.getElementById('btnAgregarAdicional').addEventListener('click', () => {
-      document.getElementById('inputFotoAdicional').click();
-    });
-
-    document.getElementById('inputFotoAdicional').addEventListener('change', (e) => {
-      const disponibles = 10 - fotosAdicionalesEnCurso.length;
-      const archivos = Array.from(e.target.files || []).slice(0, disponibles);
-      archivos.forEach(file => {
-        fotosAdicionalesEnCurso.push({ file, previewUrl: URL.createObjectURL(file) });
-      });
-      renderFotosAdicionales();
-      actualizarBotonAdicional();
-      e.target.value = '';
-    });
-
-    cont.querySelectorAll('[data-marcador]').forEach(el => {
-      el.addEventListener('click', () => {
-        slotActivo = el.dataset.marcador;
-        document.getElementById('inputFotoSlot').click();
-      });
-    });
-
-    document.getElementById('inputFotoSlot').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if(!file || !slotActivo) return;
-      if(fotosEnCurso[slotActivo]) URL.revokeObjectURL(fotosEnCurso[slotActivo].previewUrl);
-      fotosEnCurso[slotActivo] = { file, previewUrl: URL.createObjectURL(file) };
-      actualizarMarcador(slotActivo);
-      actualizarBotonCompletar();
-      e.target.value = '';
-      slotActivo = null;
-    });
-
-    document.getElementById('btnProblemaFotos').addEventListener('click', () => abrirModalSolicitarCancelacion(activo.id, etapa));
-
-    document.getElementById('btnCompletarFotos').addEventListener('click', async () => {
-      if(!confirm('¿Confirmas que las fotos están completas y claras? Al continuar se sube todo y esta etapa del traslado queda FINALIZADA.')) return;
-      const btnCompletar = document.getElementById('btnCompletarFotos');
-      btnCompletar.disabled = true;
-      btnCompletar.textContent = 'Subiendo fotos...';
-      try{
-        const totalFotos = Object.values(fotosEnCurso).filter(f => !f.subida).length + fotosAdicionalesEnCurso.filter(f => !f.subida).length;
-        let subidas = 0;
-        for(const tipo of TODOS_LOS_TIPOS_FOTO){
-          const foto = fotosEnCurso[tipo];
-          if(!foto || foto.subida) continue;
-          btnCompletar.textContent = `Subiendo fotos ${++subidas}/${totalFotos}...`;
-          const archivo = await comprimirFoto(foto.file);
-          const ruta = `${activo.id}/${etapa}/${tipo}-${Date.now()}.jpg`;
-          const { error: errUpload } = await sb.storage.from('control-fotografico').upload(ruta, archivo, { contentType: 'image/jpeg' });
-          if(errUpload) throw new Error('No se pudo subir la foto "' + tipo + '". Revisa tu conexión y vuelve a intentar. Las fotos ya tomadas no se pierden.');
-          const { error: errInsert } = await sb.from('traslados_fotos').insert({ traslado_id: activo.id, etapa, tipo, url: ruta });
-          if(errInsert) throw new Error('No se pudo registrar la foto "' + tipo + '": ' + errInsert.message);
-          foto.subida = true; // si hay que reintentar, no se vuelve a subir
-        }
-        for(let i = 0; i < fotosAdicionalesEnCurso.length; i++){
-          const foto = fotosAdicionalesEnCurso[i];
-          if(foto.subida) continue;
-          btnCompletar.textContent = `Subiendo fotos ${++subidas}/${totalFotos}...`;
-          const archivoAd = await comprimirFoto(foto.file);
-          const ruta = `${activo.id}/${etapa}/adicional-${Date.now()}-${i}.jpg`;
-          const { error: errUpload } = await sb.storage.from('control-fotografico').upload(ruta, archivoAd, { contentType: 'image/jpeg' });
-          if(errUpload) throw new Error('No se pudo subir una foto adicional. Revisa tu conexión y vuelve a intentar.');
-          const { error: errInsert } = await sb.from('traslados_fotos').insert({ traslado_id: activo.id, etapa, tipo: 'adicional', url: ruta });
-          if(errInsert) throw new Error('No se pudo registrar una foto adicional: ' + errInsert.message);
-          foto.subida = true;
-        }
-
-        btnCompletar.textContent = 'Completando traslado...';
-        const resultado = await invocar('chofer-actualizar', { modo:'avanzar_estado', chofer_id: choferId, traslado_id: activo.id, etapa });
-        fotosClaveActual = null;
-        fotosEnCurso = {};
-        fotosAdicionalesEnCurso = [];
-        if(resultado && resultado.nuevo_estado === 'completado'){
-          cont.innerHTML = `
-            <div class="pantalla-completado">
-              <div class="check-circulo">✓</div>
-              <h2>¡Traslado completado!</h2>
-              <p class="sub">${etapa === 'retiro' ? 'Retiro' : 'Entrega'} de <b>${activo.patente}</b> registrado con éxito.</p>
-              <button class="btn" id="btnVerSiguiente">Buscar mi próximo traslado</button>
-            </div>`;
-          document.getElementById('btnVerSiguiente').addEventListener('click', cargarTrasladoActivo);
-        } else {
-          await cargarTrasladoActivo();
-        }
-      }catch(e){
-        console.error(e);
-        alert(e.message || 'Ocurrió un error al subir las fotos.');
-        btnCompletar.disabled = false;
-        actualizarBotonCompletar();
-      }
-    });
-
-    return;
-  }
-
-  fotosClaveActual = null;
-
-  const BOTON_AVANCE = {
-    asignado: 'Voy en camino',
-    en_camino: 'Llegué a la dirección',
-    llegado: 'Comenzar control fotográfico',
-  };
-  const textoBoton = esUltimo ? 'Traslado completado' : (BOTON_AVANCE[estadoActual] || 'Avanzar a: ' + (ESTADO_LABEL[ORDEN_ESTADOS[idx+1]] || ''));
 
   const bloqueLugar = (rol, titulo, dir, lineas) => `
     <div style="border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; ${rol === 'origen' ? 'background:var(--teal-dim);' : ''}">
       <div style="font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-dim); margin-bottom:4px;">${titulo}</div>
       ${lineas}
-      <div style="font-size:13.5px; margin:4px 0 8px;">${dir}</div>
+      <div style="font-size:13.5px; margin:4px 0 8px;">${esc(dir)}</div>
       <div style="display:flex; gap:14px; font-size:13px;">
         <a href="${mapsUrl(dir)}" target="_blank" rel="noopener" style="color:var(--teal-deep); font-weight:600;">Google Maps ↗</a>
         <a href="https://waze.com/ul?q=${encodeURIComponent(dir)}&navigate=yes" target="_blank" rel="noopener" style="color:var(--teal-deep); font-weight:600;">Waze ↗</a>
@@ -927,9 +1022,9 @@ async function cargarTrasladoActivo(){
     </div>`;
 
   const lineasCliente = `
-    <div style="font-size:14px; font-weight:600;">${activo.cliente_nombre || 'Cliente'}</div>
-    ${activo.cliente_telefono ? `<div style="font-size:13px; margin-top:2px;"><a href="tel:${activo.cliente_telefono}" style="color:var(--teal-deep); font-weight:600;">📞 ${activo.cliente_telefono}</a></div>` : ''}`;
-  const lineasTaller = `<div style="font-size:14px; font-weight:600;">${infoTaller ? infoTaller.nombre_taller : 'Taller'}</div>`;
+    <div style="font-size:14px; font-weight:600;">${esc(t.cliente_nombre || 'Cliente')}</div>
+    ${t.cliente_telefono ? `<div style="font-size:13px; margin-top:2px;"><a href="tel:${esc(t.cliente_telefono)}" style="color:var(--teal-deep); font-weight:600;">📞 ${esc(t.cliente_telefono)}</a></div>` : ''}`;
+  const lineasTaller = `<div style="font-size:14px; font-weight:600;">${esc(infoTaller ? infoTaller.nombre_taller : 'Taller')}</div>`;
 
   const bloqueCliente = (rol, titulo) => bloqueLugar(rol, titulo, direccion, lineasCliente);
   const bloqueTaller = (rol, titulo) => direccionTaller ? bloqueLugar(rol, titulo, direccionTaller, lineasTaller) : '';
@@ -938,61 +1033,372 @@ async function cargarTrasladoActivo(){
     ? bloqueCliente('origen', 'Retirar en (cliente)') + bloqueTaller('destino', 'Llevar a (taller)')
     : bloqueTaller('origen', 'Retirar en (taller)') + bloqueCliente('destino', 'Entregar en (cliente)');
 
+  const idx = ORDEN_ESTADOS.indexOf(estado);
+  const textoBoton = BOTON_AVANCE[estado] || ('Avanzar a: ' + (ESTADO_LABEL[ORDEN_ESTADOS[idx+1]] || ''));
+
   cont.innerHTML = `
-    ${renderStepper(estadoActual)}
-    <span class="estado-badge">${etapa === 'retiro' ? 'Retiro' : 'Entrega'} · ${ESTADO_LABEL[estadoActual] || estadoActual}</span>${badgeUrg}
-    <div class="traslado-row"><b>${activo.patente}</b> ${[activo.marca, activo.modelo].filter(Boolean).join(' ')}</div>
+    ${renderStepper(estado)}
+    <span class="estado-badge">${etapa === 'retiro' ? 'Retiro' : 'Entrega'} · ${ESTADO_LABEL[estado] || estado}</span>${enCola ? '<span class="badge-tel">Guardado en el teléfono</span>' : ''}
+    <div class="traslado-row"><b>${esc(t.patente)}</b> ${esc([t.marca, t.modelo].filter(Boolean).join(' '))}</div>
     ${bloquesRuta}
     <div class="sello-box" id="selloBox"></div>
-    <button class="btn" style="margin-top:16px;" id="btnAvanzar" ${esUltimo ? 'disabled' : ''}>
-      ${textoBoton}
-    </button>
-    ${!esUltimo ? `<button class="btn-link-problema" id="btnProblema">¿Problema con este traslado?</button>` : ''}
+    <button class="btn" style="margin-top:16px;" id="btnAvanzar">${textoBoton}</button>
+    <button class="btn-link-problema" id="btnProblema">¿Problema con este traslado?</button>
   `;
 
-  const btnProblema = document.getElementById('btnProblema');
-  if(btnProblema) btnProblema.addEventListener('click', () => abrirModalSolicitarCancelacion(activo.id, etapa));
-  iniciarSello(activo.id, etapa, estadoActual);
+  $('btnProblema').addEventListener('click', () => abrirModalSolicitarCancelacion(t.id, etapa));
+  iniciarSello(t.id, etapa, estado);
+  $('btnAvanzar').addEventListener('click', () => avanzar(activo));
+}
 
-  const btn = document.getElementById('btnAvanzar');
-  if(btn && !esUltimo){
-    btn.addEventListener('click', async ()=>{
-      btn.disabled = true; btn.textContent = 'Actualizando...';
-      try{
-        const r = await invocar('chofer-actualizar', { modo:'avanzar_estado', chofer_id: choferId, traslado_id: activo.id, etapa });
-        if(r && r.requiere_pin){
-          alert(r.motivo || 'Espera a que el cliente confirme tu código.');
-          selloCache = null;
-          await cargarTrasladoActivo();
-          return;
-        }
-        await cargarTrasladoActivo();
-      }catch(e){
-        console.error(e);
-        btn.disabled = false;
-      }
-    });
+async function avanzar(activo){
+  const { t, etapa, estado } = activo;
+  const hasta = ORDEN_ESTADOS[ORDEN_ESTADOS.indexOf(estado) + 1];
+  const btn = $('btnAvanzar');
+  const textoOriginal = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Actualizando...';
+  const ocurrido_at = new Date().toISOString();
+  try{
+    const r = await invocar('chofer-actualizar', { modo:'avanzar_estado', chofer_id: choferId, traslado_id: t.id, etapa, hasta, ocurrido_at });
+    if(r && (r.ok === true || r.ya_aplicado)){ selloCache = null; await cargarEstado(true); return; }
+    if(r && r.requiere_pin){
+      alert(r.motivo || 'Espera a que el cliente confirme tu código.');
+      selloCache = null; ultimoSig = ''; await cargarEstado(true); return;
+    }
+    if(r && r.no_es_tuyo){ mostrarAviso('Este traslado ya no es tuyo. MoviKar lo reasignó.'); await cargarEstado(true); return; }
+    if(r && r.cancelado){ mostrarAviso('Este traslado fue cancelado.'); await cargarEstado(true); return; }
+    alert((r && r.motivo) || 'No se pudo avanzar. Intenta de nuevo.');
+    btn.disabled = false; btn.textContent = textoOriginal;
+  }catch(e){
+    // Sin señal: el paso se guarda en el teléfono y se envía solo después.
+    if(etapa === 'retiro' && hasta === 'control_fotografico'){
+      alert('Sin señal. Para pasar a las fotos del retiro necesitas internet: el cliente debe confirmar tu código. Sal a un lugar con señal e inténtalo de nuevo.');
+      btn.disabled = false; btn.textContent = textoOriginal;
+      return;
+    }
+    await encolar({ traslado_id: t.id, etapa, hasta, ocurrido_at });
+    ultimoSig = '';
+    pintar();
+    sincronizar();
   }
 }
 
-// --- Ofertas de traslado ---
-async function revisarOfertas(){
-  if(!choferId) return;
-  let data = null, error = null;
+// ======================================================================
+//  Control fotográfico (cada foto se guarda en el teléfono y se sube sola)
+// ======================================================================
+function svgAuto(){
+  const leaders = PUNTOS.map(p => `<line class="leader" x1="${p.lead[0]}" y1="${p.lead[1]}" x2="${p.lead[2]}" y2="${p.lead[3]}"/>`).join('');
+  const puntos = PUNTOS.map(p => `
+    <g class="pt" data-tipo="${p.tipo}" role="button" tabindex="0" aria-label="${esc(p.lb)}">
+      <circle class="hit" cx="${p.x}" cy="${p.y}" r="26"/>
+      <circle class="ring" cx="${p.x}" cy="${p.y}" r="26"/>
+      <circle class="c" cx="${p.x}" cy="${p.y}" r="19"/>
+      <text class="n" x="${p.x}" y="${p.y}" text-anchor="middle" dominant-baseline="central">${p.n}</text>
+      <text class="lb" x="${p.lx}" y="${p.ly}" text-anchor="${p.an}" dominant-baseline="central">${esc(p.lb)}</text>
+    </g>`).join('');
+  return `
+  <svg id="diagramaAuto" viewBox="0 0 380 520" role="group" aria-label="Auto visto desde arriba con los puntos de foto">
+    <rect x="116" y="128" width="16" height="46" rx="5" fill="#16302C"/>
+    <rect x="248" y="128" width="16" height="46" rx="5" fill="#16302C"/>
+    <rect x="116" y="318" width="16" height="46" rx="5" fill="#16302C"/>
+    <rect x="248" y="318" width="16" height="46" rx="5" fill="#16302C"/>
+    <ellipse cx="126" cy="192" rx="9" ry="6" fill="#EDF3F1" stroke="#B7C7C3" stroke-width="1"/>
+    <ellipse cx="254" cy="192" rx="9" ry="6" fill="#EDF3F1" stroke="#B7C7C3" stroke-width="1"/>
+    <path d="M142 112 C142 80 162 64 190 64 C218 64 238 80 238 112 L250 200 L250 350 L238 412 C236 436 216 448 190 448 C164 448 144 436 142 412 L130 350 L130 200 Z" fill="#F6F9F8" stroke="#B7C7C3" stroke-width="1.5"/>
+    <line x1="190" y1="70" x2="190" y2="146" stroke="#DCE6E3" stroke-width="1"/>
+    <rect x="152" y="82" width="24" height="9" rx="4" fill="#FAC775"/>
+    <rect x="204" y="82" width="24" height="9" rx="4" fill="#FAC775"/>
+    <path d="M153 150 L227 150 L238 194 L142 194 Z" fill="#DCE6E3" stroke="#B7C7C3" stroke-width="1"/>
+    <rect x="146" y="200" width="88" height="108" rx="14" fill="#FFFFFF" stroke="#B7C7C3" stroke-width="1"/>
+    <path d="M146 314 L234 314 L226 350 L154 350 Z" fill="#DCE6E3" stroke="#B7C7C3" stroke-width="1"/>
+    <rect x="152" y="426" width="24" height="8" rx="4" fill="#E24B4A"/>
+    <rect x="204" y="426" width="24" height="8" rx="4" fill="#E24B4A"/>
+    ${leaders}${puntos}
+  </svg>`;
+}
+
+function renderFotos(activo){
+  const cont = $('trasladoActivo');
+  const { t, etapa } = activo;
+  fotosCtx = { traslado_id: t.id, etapa, patente: t.patente };
+  const extras = EXTRAS.map(e => `
+    <button class="ex" data-tipo="${e.tipo}"><span>${esc(e.lb)}</span><span class="n">${e.n}</span></button>`).join('');
+  cont.innerHTML = `
+    ${renderStepper('control_fotografico')}
+    <div class="foto-head"><b>${etapa === 'retiro' ? 'Retiro' : 'Entrega'} · ${esc(t.patente)}</b><span id="fCont">0 de 14 fotos</span></div>
+    <div class="barra"><i id="fBarra"></i></div>
+    <div class="foto-hint" id="fHint"></div>
+    ${svgAuto()}
+    <div class="ex-grid" id="fExtras">${extras}</div>
+    <div class="foto-leyenda">
+      <span><i style="background:var(--ok)"></i>Guardada</span>
+      <span><i style="background:var(--blue)"></i>En el teléfono / subiendo</span>
+      <span><i style="background:var(--coral)"></i>Error, toca para reintentar</span>
+    </div>
+    <div class="adic-box">
+      <b style="font-size:14px;">Fotos adicionales <span style="font-weight:400; color:var(--ink-dim);">(opcional, hasta 10 — para algún detalle o imperfecto puntual)</span></b>
+      <div class="adic-grid" id="fAdic"></div>
+      <button class="btn" id="btnAgregarAdicional" style="background:var(--teal-dim); color:var(--teal-deep);">📷 Agregar foto adicional</button>
+    </div>
+    <div class="foto-pend" id="fPend"></div>
+    <button class="btn ok" id="btnCompletarFotos" disabled>Finalizar tramo (0/14)</button>
+    <button class="btn-link-problema" id="btnProblemaFotos">¿Problema con este traslado?</button>
+  `;
+
+  cont.onclick = (ev) => {
+    const el = ev.target.closest('[data-tipo]');
+    if(el) tocarPunto(el.dataset.tipo);
+  };
+  cont.onkeydown = (ev) => {
+    if(ev.key !== 'Enter' && ev.key !== ' ') return;
+    const el = ev.target.closest('[data-tipo]');
+    if(el){ ev.preventDefault(); tocarPunto(el.dataset.tipo); }
+  };
+  $('btnAgregarAdicional').addEventListener('click', () => $('inputFotoAdicional').click());
+  $('btnProblemaFotos').addEventListener('click', () => abrirModalSolicitarCancelacion(t.id, etapa));
+  $('btnCompletarFotos').addEventListener('click', () => finalizarTramo(activo));
+
+  actualizarFotosUI();
+  cargarFotosServidor();
+}
+
+// Lo que ya está guardado en el servidor (por si la página se recargó o se borró el almacenamiento del teléfono).
+async function cargarFotosServidor(){
+  const ctx = fotosCtx; if(!ctx || !navigator.onLine) return;
   try{
-    const r = await obtenerEstado();
-    if(r && r.ok) data = r.oferta ? [r.oferta] : []; else error = true;
-  }catch(e){ error = e; }
+    const r = await invocar('chofer-actualizar', { modo:'mis_fotos', chofer_id: choferId, traslado_id: ctx.traslado_id, etapa: ctx.etapa });
+    if(r && r.ok){
+      SRV[claveEtapa(ctx.traslado_id, ctx.etapa)] = { tipos: new Set(r.tipos || []), adicionales: r.adicionales || 0 };
+      actualizarFotosUI();
+    }
+  }catch(_){ /* sin señal: se usa lo que hay en el teléfono */ }
+}
 
-  if(error || !data || !data.length){
-    if(ofertaActualId) ocultarOferta();
-    return;
+function estadoFoto(tid, etapa, tipo){
+  const r = FOTOS.get(keyFoto(tid, etapa, tipo));
+  if(r){
+    if(r.estado === 'subida') return 'ok';
+    return (r.fallos || 0) >= 2 ? 'err' : 'up';
   }
+  const s = SRV[claveEtapa(tid, etapa)];
+  return s && s.tipos.has(tipo) ? 'ok' : 'pend';
+}
 
-  const oferta = data[0];
-  if(oferta.id !== ofertaActualId){
-    mostrarOferta(oferta);
+function actualizarFotosUI(){
+  const ctx = fotosCtx;
+  const cont = $('trasladoActivo');
+  if(!ctx || !$('diagramaAuto')) return;
+  let hechas = 0, siguiente = null;
+  TODOS.forEach(p => {
+    const est = estadoFoto(ctx.traslado_id, ctx.etapa, p.tipo);
+    if(est !== 'pend') hechas++;
+    else if(!siguiente) siguiente = p;
+    const el = cont.querySelector(`[data-tipo="${p.tipo}"]`);
+    if(!el) return;
+    const esSig = est === 'pend' && siguiente && siguiente.tipo === p.tipo;
+    el.classList.remove('ok','up','err','next');
+    if(est !== 'pend') el.classList.add(est); else if(esSig) el.classList.add('next');
+    const n = el.querySelector('.n');
+    if(n) n.textContent = est === 'ok' ? '✓' : est === 'up' ? '↑' : est === 'err' ? '!' : p.n;
+  });
+  $('fCont').textContent = `${hechas} de ${TODOS.length} fotos`;
+  $('fBarra').style.width = Math.round(hechas / TODOS.length * 100) + '%';
+  const hayErr = TODOS.some(p => estadoFoto(ctx.traslado_id, ctx.etapa, p.tipo) === 'err');
+  $('fHint').textContent = siguiente
+    ? `Siguiente: toma ${NOMBRE_LARGO[siguiente.tipo]}`
+    : (hayErr ? 'Hay fotos con error: toca el punto rojo para reintentar.' : 'Listas las 14 fotos. Revisa y finaliza el tramo.');
+  const btn = $('btnCompletarFotos');
+  btn.disabled = hechas < TODOS.length;
+  btn.textContent = `Finalizar tramo (${hechas}/${TODOS.length})`;
+
+  const pend = [...FOTOS.values()].filter(r => r.traslado_id === ctx.traslado_id && r.etapa === ctx.etapa && r.estado !== 'subida').length;
+  $('fPend').textContent = pend
+    ? (navigator.onLine && !S.sinConexion ? `${pend} foto${pend > 1 ? 's' : ''} subiéndose…` : `${pend} foto${pend > 1 ? 's' : ''} guardada${pend > 1 ? 's' : ''} en el teléfono. Se suben solas cuando haya señal.`)
+    : '';
+  renderAdicionales();
+  actualizarBanner();
+}
+
+const previewUrls = new Map();   // key -> objectURL
+function renderAdicionales(){
+  const ctx = fotosCtx; const grid = $('fAdic'); if(!ctx || !grid) return;
+  const lista = fotosAdic(ctx.traslado_id, ctx.etapa);
+  const sig = lista.map(r => r.key + r.estado).join(',');
+  if(grid.dataset.sig !== sig){
+    grid.dataset.sig = sig;
+    grid.innerHTML = lista.map(r => {
+      if(r.blob){
+        if(!previewUrls.has(r.key)) previewUrls.set(r.key, URL.createObjectURL(r.blob));
+        return `<div class="adic-item"><img src="${previewUrls.get(r.key)}" alt="Foto adicional"><button data-quitar-adic="${esc(r.key)}" aria-label="Quitar foto">✕</button></div>`;
+      }
+      if(previewUrls.has(r.key)){ URL.revokeObjectURL(previewUrls.get(r.key)); previewUrls.delete(r.key); }
+      return `<div class="adic-item">✓ Guardada</div>`;
+    }).join('');
+    grid.querySelectorAll('[data-quitar-adic]').forEach(b => b.addEventListener('click', async (ev) => {
+      ev.stopPropagation();
+      const k = b.dataset.quitarAdic;
+      if(previewUrls.has(k)){ URL.revokeObjectURL(previewUrls.get(k)); previewUrls.delete(k); }
+      await quitarFoto(k);
+      actualizarFotosUI();
+    }));
   }
+  const srvAd = (SRV[claveEtapa(ctx.traslado_id, ctx.etapa)] || {}).adicionales || 0;
+  const total = Math.max(lista.length, srvAd);
+  const btn = $('btnAgregarAdicional');
+  const alTope = total >= MAX_ADICIONALES;
+  btn.disabled = alTope;
+  btn.textContent = alTope ? 'Máximo 10 fotos adicionales' : `📷 Agregar foto adicional (${total}/${MAX_ADICIONALES})`;
+}
+
+let slotActivo = null;
+function tocarPunto(tipo){
+  const ctx = fotosCtx; if(!ctx) return;
+  const est = estadoFoto(ctx.traslado_id, ctx.etapa, tipo);
+  if(est === 'err'){
+    const r = FOTOS.get(keyFoto(ctx.traslado_id, ctx.etapa, tipo));
+    if(r){ r.fallos = 0; guardarFoto(r); actualizarFotosUI(); sincronizar(); return; }
+  }
+  if((est === 'ok' || est === 'up') && !confirm('¿Repetir esta foto? Se reemplaza la anterior.')) return;
+  slotActivo = tipo;
+  $('inputFotoSlot').click();
+}
+
+$('inputFotoSlot').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  const ctx = fotosCtx;
+  const tipo = slotActivo;
+  e.target.value = '';
+  slotActivo = null;
+  if(!file || !ctx || !tipo) return;
+  const blob = await comprimirFoto(file);
+  const key = keyFoto(ctx.traslado_id, ctx.etapa, tipo);
+  await guardarFoto({ key, traslado_id: ctx.traslado_id, etapa: ctx.etapa, tipo, blob, estado: 'pendiente', fallos: 0, ts: Date.now() });
+  actualizarFotosUI();
+  sincronizar();
+});
+
+$('inputFotoAdicional').addEventListener('change', async (e) => {
+  const ctx = fotosCtx;
+  const archivos = Array.from(e.target.files || []);
+  e.target.value = '';
+  if(!ctx || !archivos.length) return;
+  const srvAd = (SRV[claveEtapa(ctx.traslado_id, ctx.etapa)] || {}).adicionales || 0;
+  let total = Math.max(fotosAdic(ctx.traslado_id, ctx.etapa).length, srvAd);
+  for(const file of archivos){
+    if(total >= MAX_ADICIONALES) break;
+    const blob = await comprimirFoto(file);
+    const key = `${ctx.traslado_id}|${ctx.etapa}|adicional|${Date.now()}${Math.floor(Math.random()*1000)}`;
+    await guardarFoto({ key, traslado_id: ctx.traslado_id, etapa: ctx.etapa, tipo: 'adicional', blob, estado: 'pendiente', fallos: 0, ts: Date.now() });
+    total++;
+  }
+  actualizarFotosUI();
+  sincronizar();
+});
+
+async function finalizarTramo(activo){
+  if(!confirm('¿Confirmas que las fotos están completas y claras? Al continuar esta etapa del traslado queda FINALIZADA.')) return;
+  const { t, etapa } = activo;
+  await encolar({ traslado_id: t.id, etapa, hasta: 'completado', ocurrido_at: new Date().toISOString() });
+  ultimoCompletado = { id: t.id + '|' + etapa, patente: t.patente, etapa };
+  fotosCtx = null; ultimoSig = '';
+  pintar();
+  sincronizar();
+}
+
+// ======================================================================
+//  Sincronización: sube fotos y envía pasos pendientes, en orden
+// ======================================================================
+let sincronizando = false;
+function rechazoServidor(r, foto){
+  if(r && (r.no_es_tuyo || r.cancelado || r.completado)){
+    const tid = foto ? foto.traslado_id : null;
+    mostrarAviso(r.no_es_tuyo ? 'Este traslado ya no es tuyo. MoviKar lo reasignó; tus fotos quedan guardadas en el teléfono.' : (r.cancelado ? 'Este traslado fue cancelado.' : 'Este tramo ya estaba completado.'));
+    if(foto && (r.cancelado || r.completado)) quitarFoto(foto.key);
+    if(foto && r.no_es_tuyo){ foto.estado = 'subida'; foto.blob = null; guardarFoto(foto); }
+    return true;
+  }
+  return false;
+}
+
+async function sincronizar(){
+  if(sincronizando || !choferId || !sb) return;
+  if(!navigator.onLine){ actualizarBanner(); return; }
+  sincronizando = true;
+  try{
+    // 1) Fotos pendientes (una por una)
+    const pend = [...FOTOS.values()].filter(r => r.estado !== 'subida' && r.blob).sort((a,b) => a.ts - b.ts);
+    for(const r of pend){
+      if((r.fallos || 0) >= 2) continue;          // en error: espera que el chofer toque para reintentar
+      try{
+        const u = await invocar('chofer-actualizar', { modo:'url_subida_foto', chofer_id: choferId, traslado_id: r.traslado_id, etapa: r.etapa, tipo: r.tipo });
+        if(!u || u.ok !== true){
+          if(u && u.ok === false && !rechazoServidor(u, r)){ r.fallos = (r.fallos || 0) + 1; await guardarFoto(r); }
+          else if(!u || u.ok !== false) break;
+          actualizarFotosUI();
+          continue;
+        }
+        const { error } = await conTimeout(sb.storage.from('control-fotografico').uploadToSignedUrl(u.path, u.token, r.blob, { contentType: 'image/jpeg' }), 60000);
+        if(error){ if(esRedMsg(error)) throw error; r.fallos = (r.fallos || 0) + 1; await guardarFoto(r); actualizarFotosUI(); continue; }
+        const g = await invocar('chofer-actualizar', { modo:'registrar_foto', chofer_id: choferId, traslado_id: r.traslado_id, etapa: r.etapa, tipo: r.tipo, path: u.path });
+        if(!g || g.ok !== true){
+          if(g && g.ok === false && !rechazoServidor(g, r)){ r.fallos = (r.fallos || 0) + 1; await guardarFoto(r); }
+          else if(!g || g.ok !== false) break;
+          actualizarFotosUI();
+          continue;
+        }
+        r.estado = 'subida'; r.blob = null; r.fallos = 0;
+        await guardarFoto(r);
+        actualizarFotosUI();
+      }catch(e){
+        break;     // sin señal o señal muy débil: se reintenta solo
+      }
+    }
+
+    // 2) Pasos pendientes (en orden). El cierre del tramo espera a que suban todas sus fotos.
+    let huboCambio = false;
+    for(const a of [...COLA]){
+      const fotosPend = [...FOTOS.values()].some(r => r.traslado_id === a.traslado_id && r.etapa === a.etapa && r.estado !== 'subida' && r.tipo !== 'adicional' ? true : (r.traslado_id === a.traslado_id && r.etapa === a.etapa && r.estado !== 'subida'));
+      if(a.hasta === 'completado' && fotosPend) break;
+      let r;
+      try{
+        r = await invocar('chofer-actualizar', { modo:'avanzar_estado', chofer_id: choferId, traslado_id: a.traslado_id, etapa: a.etapa, hasta: a.hasta, ocurrido_at: a.ocurrido_at });
+      }catch(e){ break; }
+      if(r && (r.ok === true || r.ya_aplicado)){ await quitarCola(a); huboCambio = true; continue; }
+      if(r && r.ok === false){
+        await quitarCola(a); huboCambio = true;
+        if(r.no_es_tuyo) mostrarAviso('Este traslado ya no es tuyo. MoviKar lo reasignó mientras no tenías señal.');
+        else if(r.cancelado) mostrarAviso('Un traslado fue cancelado mientras no tenías señal.');
+        else if(r.requiere_pin) mostrarAviso(r.motivo || 'El cliente aún no confirma tu código.');
+        else if(r.fuera_de_orden) { /* el estado se corrige al recargar */ }
+        else mostrarAviso(r.motivo || 'No se pudo enviar un paso. Revisa el traslado.');
+        if(a.hasta === 'completado') ultimoCompletado = null;
+        continue;
+      }
+      break;       // error del servidor sin detalle: se reintenta
+    }
+    if(huboCambio){ cacheEstado = null; selloCache = null; ultimoSig = ''; await cargarEstado(true); }
+  } finally {
+    sincronizando = false;
+    actualizarBanner();
+    if(fotosCtx) actualizarFotosUI();
+    pintarSiNecesario();
+  }
+}
+function pintarSiNecesario(){ if(ultimoCompletado) pintar(); }
+
+// ======================================================================
+//  Ofertas de traslado (pantalla completa o tarjeta flotante)
+// ======================================================================
+function modoFlotante(){
+  const a = tramosAbiertos()[0];
+  return !!a && (a.estado === 'llegado' || a.estado === 'control_fotografico');
+}
+
+function revisarOfertas(){
+  const oferta = S.oferta;
+  if(!oferta){ if(ofertaActualId) ocultarOferta(); return; }
+  if(oferta.id !== ofertaActualId) mostrarOferta(oferta);
+  else $('ofertaOverlay').classList.toggle('flotante', modoFlotante());
 }
 
 function mostrarOferta(oferta){
@@ -1001,24 +1407,28 @@ function mostrarOferta(oferta){
   ofertaTotalMs = Math.max(1000, ofertaExpiraAt - Date.now());
 
   const t = oferta.traslados;
-  const urgOferta = oferta.etapa === 'retiro' ? t.urgente_retiro : t.urgente_entrega;
-  document.querySelector('.oferta-titulo').textContent = urgOferta ? '⚡ ¡Traslado URGENTE disponible!' : '¡Nuevo traslado disponible!';
   const direccion = `${t.calle} ${t.numero}${t.depto_casa ? ', '+t.depto_casa : ''}, ${t.comuna}`;
-  document.getElementById('ofertaDetalle').innerHTML = `
-    <span class="etapa-pill">${oferta.etapa === 'retiro' ? 'Retiro' : 'Entrega'}</span>${urgOferta ? ' <span class="etapa-pill" style="background:var(--coral-dim);color:var(--coral);">⚡ URGENTE</span>' : ''}
-    <div class="patente">${t.patente} ${[t.marca, t.modelo].filter(Boolean).join(' ')}</div>
-    <div class="dir">📍 ${direccion}</div>
-    <div class="cliente">Cliente: ${t.cliente_nombre} · ${t.cliente_telefono}</div>
+  const distTxt = oferta.encadenada
+    ? `Será tu siguiente traslado${oferta.distancia_km != null ? ` · parte a ${String(oferta.distancia_km).replace('.', ',')} km de donde terminas` : ''}`
+    : '';
+  $('ofertaDetalle').innerHTML = `
+    <span class="etapa-pill">${oferta.etapa === 'retiro' ? 'Retiro' : 'Entrega'}</span>
+    <div class="patente">${esc(t.patente)} ${esc([t.marca, t.modelo].filter(Boolean).join(' '))}</div>
+    <div class="dir">📍 ${esc(direccion)}</div>
+    ${distTxt ? `<div class="dist">${esc(distTxt)}</div>` : ''}
+    <div class="cliente">Cliente: ${esc(t.cliente_nombre)} · ${esc(t.cliente_telefono)}</div>
   `;
 
-  document.getElementById('ofertaOverlay').classList.add('show');
+  $('ofertaOverlay').classList.toggle('flotante', modoFlotante());
+  $('ofertaOverlay').classList.add('show');
   iniciarAlarma();
 }
 
 function ocultarOferta(){
   ofertaActualId = null;
   ofertaExpiraAt = null;
-  document.getElementById('ofertaOverlay').classList.remove('show');
+  $('ofertaOverlay').classList.remove('show');
+  $('ofertaOverlay').classList.remove('flotante');
   detenerAlarma();
 }
 
@@ -1035,10 +1445,41 @@ function detenerAlarma(){
   clearInterval(countdownInterval); countdownInterval = null;
 }
 
-// --- Solicitar cancelación ---
-// ---------- Sello de Confianza: QR, PIN y avisos al admin ----------
-let selloCache = null; // { clave, datos }
+function actualizarCountdown(){
+  if(!ofertaExpiraAt) return;
+  const restanteMs = ofertaExpiraAt - Date.now();
+  if(restanteMs <= 0){ ocultarOferta(); return; }
+  const totalSeg = Math.floor(restanteMs / 1000);
+  const min = Math.floor(totalSeg / 60);
+  const seg = totalSeg % 60;
+  $('countdownNum').textContent = `${min}:${seg.toString().padStart(2,'0')}`;
+  const pct = Math.max(0, (restanteMs / ofertaTotalMs) * 100);
+  $('countdownFill').style.width = pct + '%';
+}
 
+async function responderOferta(respuesta){
+  if(!ofertaActualId) return;
+  $('btnAceptar').disabled = true;
+  $('btnRechazar').disabled = true;
+  try{
+    const r = await invocar('chofer-actualizar', { modo:'responder_oferta', chofer_id: choferId, oferta_id: ofertaActualId, respuesta });
+    if(r && r.ok === false) mostrarAviso(r.motivo || 'No se pudo responder la oferta.');
+  }catch(e){
+    mostrarAviso('Sin señal: no se pudo responder la oferta.');
+  }
+  $('btnAceptar').disabled = false;
+  $('btnRechazar').disabled = false;
+  ocultarOferta();
+  S.oferta = null;
+  cargarEstado(true);
+}
+
+$('btnAceptar').addEventListener('click', ()=>responderOferta('aceptar'));
+$('btnRechazar').addEventListener('click', ()=>responderOferta('rechazar'));
+
+// ======================================================================
+//  Sello de Confianza: QR, PIN y avisos al admin
+// ======================================================================
 function iniciarSello(trasladoId, etapa, estadoActual){
   const clave = `${trasladoId}|${etapa}|${estadoActual}`;
   if(!['asignado','en_camino','llegado'].includes(estadoActual)) return;
@@ -1054,13 +1495,17 @@ function iniciarSello(trasladoId, etapa, estadoActual){
 }
 
 function pintarSello(v, trasladoId, etapa, estadoActual){
-  const box = document.getElementById('selloBox');
+  const box = $('selloBox');
   if(!box) return;
-  const btnAv = document.getElementById('btnAvanzar');
+  const btnAv = $('btnAvanzar');
   if(btnAv && !btnAv.dataset.t) btnAv.dataset.t = btnAv.textContent.trim();
 
   let html = `<button class="btn-sello" id="btnQr">🛡️ Mostrar mi QR / enlace de verificación</button>`;
   let bloquearAvance = false;
+
+  if(etapa === 'retiro' && ['asignado','en_camino'].includes(estadoActual)){
+    html += `<div class="sello-info">🔑 Valida el código del cliente <b>antes de entrar a un subterráneo</b> o a un lugar sin señal: necesitas internet para ese paso.</div>`;
+  }
 
   if(etapa === 'retiro' && estadoActual === 'llegado'){
     if(v.requiere_pin){
@@ -1069,7 +1514,7 @@ function pintarSello(v, trasladoId, etapa, estadoActual){
         html += `<div class="sello-aviso">El cliente falló el código demasiadas veces. <b>Espera instrucciones de MoviKar</b>, no retires el auto.</div>`;
       } else {
         html += `<div class="sello-info">🔑 <b>Tu código de verificación</b>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:40px;letter-spacing:.35em;text-align:center;margin:8px 0 6px;">${v.codigo || '····'}</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:40px;letter-spacing:.35em;text-align:center;margin:8px 0 6px;">${esc(v.codigo || '····')}</div>
           Díctaselo al cliente. Él debe ingresarlo en su enlace (o escaneando tu QR), ver tus datos y confirmar. <b>Tu botón se activa solo</b> cuando lo confirme.</div>`;
       }
       html += v.sin_codigo_avisado
@@ -1093,11 +1538,11 @@ function pintarSello(v, trasladoId, etapa, estadoActual){
     else if(btnAv.dataset.t){ btnAv.disabled = false; btnAv.textContent = btnAv.dataset.t; }
   }
 
-  const bQr = document.getElementById('btnQr');
+  const bQr = $('btnQr');
   if(bQr) bQr.addEventListener('click', () => abrirModalQr(v.token));
-  const bSin = document.getElementById('btnSinCodigo');
+  const bSin = $('btnSinCodigo');
   if(bSin) bSin.addEventListener('click', () => avisarAdmin('sin_codigo', trasladoId, etapa, bSin));
-  const bNo = document.getElementById('btnClienteNoEsta');
+  const bNo = $('btnClienteNoEsta');
   if(bNo) bNo.addEventListener('click', () => avisarAdmin('cliente_no_esta', trasladoId, etapa, bNo));
 }
 
@@ -1107,7 +1552,8 @@ async function avisarAdmin(modo, trasladoId, etapa, boton){
     const r = await invocar('chofer-actualizar', { modo, chofer_id: choferId, traslado_id: trasladoId, etapa });
     if(r && r.ok === false){ alert(r.motivo || 'No se pudo avisar. Intenta de nuevo.'); boton.disabled = false; return; }
     selloCache = null;
-    await cargarTrasladoActivo();
+    ultimoSig = '';
+    await cargarEstado(true);
   }catch(e){
     alert('No se pudo avisar. Revisa tu conexión e intenta de nuevo.');
     boton.disabled = false;
@@ -1132,7 +1578,7 @@ function abrirModalQr(token){
       <button class="modal-cerrar" id="qrCerrar">✕</button>
       <h3>Mi verificación MoviKar</h3>
       <p style="font-size:13px;color:var(--ink-dim);margin:0 0 12px;">Muestra este QR al cliente (o compártele el enlace). Al abrirlo, ingresará tu código para ver tus datos.</p>
-      <div class="qr-caja">${qrSvg || `<p style="font-size:12px;word-break:break-all;">${url}</p>`}</div>
+      <div class="qr-caja">${qrSvg || `<p style="font-size:12px;word-break:break-all;">${esc(url)}</p>`}</div>
       <button class="btn-sello" id="qrCompartir" style="margin-top:12px;">Compartir enlace</button>
     </div>`;
   document.body.appendChild(fondo);
@@ -1184,50 +1630,26 @@ function abrirModalSolicitarCancelacion(trasladoId, etapa){
       const resp = await invocar('chofer-actualizar', { modo:'solicitar_cancelacion', chofer_id: choferId, traslado_id: trasladoId, etapa, motivo: motivoElegido, comentario });
       if(resp && resp.ok === false){ errEl.textContent = resp.motivo || 'No se pudo enviar.'; errEl.style.display = 'block'; btn.disabled = false; btn.textContent = 'Enviar solicitud'; return; }
       fondo.remove();
-      await cargarTrasladoActivo();
+      await cargarEstado(true);
     }catch(e){
-      errEl.textContent = 'No se pudo enviar. Intenta de nuevo.'; errEl.style.display = 'block';
+      errEl.textContent = 'No se pudo enviar. Revisa tu señal e intenta de nuevo.'; errEl.style.display = 'block';
       btn.disabled = false; btn.textContent = 'Enviar solicitud';
     }
   });
 }
 
-function actualizarCountdown(){
-  if(!ofertaExpiraAt) return;
-  const restanteMs = ofertaExpiraAt - Date.now();
-  if(restanteMs <= 0){
-    ocultarOferta();
-    return;
-  }
-  const totalSeg = Math.floor(restanteMs / 1000);
-  const min = Math.floor(totalSeg / 60);
-  const seg = totalSeg % 60;
-  document.getElementById('countdownNum').textContent = `${min}:${seg.toString().padStart(2,'0')}`;
-  const pct = Math.max(0, (restanteMs / ofertaTotalMs) * 100);
-  document.getElementById('countdownFill').style.width = pct + '%';
-}
-
-async function responderOferta(respuesta){
-  if(!ofertaActualId) return;
-  document.getElementById('btnAceptar').disabled = true;
-  document.getElementById('btnRechazar').disabled = true;
-  try{
-    await invocar('chofer-actualizar', { modo:'responder_oferta', chofer_id: choferId, oferta_id: ofertaActualId, respuesta });
-  }catch(e){
-    console.error(e);
-  }
-  document.getElementById('btnAceptar').disabled = false;
-  document.getElementById('btnRechazar').disabled = false;
-  ocultarOferta();
-  cargarTrasladoActivo();
-}
-
-document.getElementById('btnAceptar').addEventListener('click', ()=>responderOferta('aceptar'));
-document.getElementById('btnRechazar').addEventListener('click', ()=>responderOferta('rechazar'));
-
 // ---------- INIT ----------
-if(choferId){
+if(!sb){
+  showMsg('loginMsg', '⚠ No se pudo cargar el portal. Abre esta página una vez con internet.', 'err');
+} else if(choferId){
   iniciarApp();
+}
+
+// Permite abrir el portal sin señal (subterráneos): guarda la página en el teléfono.
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw-chofer.js', { scope: '/chofer' }).catch(() => {});
+  });
 }
 </script>
 
